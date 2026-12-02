@@ -1,0 +1,7 @@
+# Merge lists, never replace existing exclusions. macOS: ~/Library/Application Support/rtk/config.toml; Linux: ~/.config/rtk/config.toml
+[telemetry]
+enabled = false
+[hooks]
+exclude_commands = ["cat", "git diff", "git show", "pytest", "cargo test", "npm test", "playwright"]
+[awareness]
+level = "high"

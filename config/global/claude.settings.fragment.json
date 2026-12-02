@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(*handoff.py launch*)"
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "effortLevel": "medium"
+}
