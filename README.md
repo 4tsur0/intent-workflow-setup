@@ -3,7 +3,7 @@
 2026-12-03 に取得できた upstream main の公開資料を参照した導入キット。最初は OMC + OMX だけで開始し、後から Cold Read、PolicyApprovalGate、Ouroboros QA を追加します。Ouroboros の Interview/Seed/Run/Evolve は不要です。
 
 ## 0. 前提
-macOS/Linux のシェル、Git、Python 3.10+、Node/npm、Claude Code、Codex CLI。tmux は独立起動・Team を使う段階で必要。Windows ネイティブの全機能は未検証。会社が許可した環境・データ・認証だけ使用してください。管理者権限や安全機能の無効化は不要です。既存設定を事前にバックアップしてください。
+macOS/Linux のシェル、Git、Python 3.10+、Node/npm、Claude Code、Codex CLI。tmux は独立起動・Team を使う段階で必要。Windows ネイティブの全機能は未検証。許可された環境・データ・認証だけ使用してください。管理者権限や安全機能の無効化は不要です。既存設定を事前にバックアップしてください0。
 
 ## 1. 最小構成 (OMC + OMX)
 Claude Code TUI で以下を実行:
