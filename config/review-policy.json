@@ -1,0 +1,55 @@
+{
+  "tiers": {
+    "small": [
+      "behavior"
+    ],
+    "standard": [
+      "intent",
+      "spec",
+      "behavior"
+    ],
+    "complex": [
+      "intent",
+      "spec",
+      "adversarial",
+      "behavior"
+    ]
+  },
+  "roles": {
+    "intent": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh"
+    },
+    "spec": {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "adversarial": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh"
+    },
+    "behavior": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  },
+  "leaders": {
+    "small": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "standard": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "complex": {
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    }
+  },
+  "qa": {
+    "small": false,
+    "standard": true,
+    "complex": true
+  }
+}

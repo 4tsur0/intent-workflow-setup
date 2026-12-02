@@ -1,0 +1,7 @@
+{
+  "agents": {
+    "planner": {
+      "model": "sonnet"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Fragment ONLY: append patterns to existing generated lists, never replace defaults.
+# Review the upstream defaults and check-config before installing hooks.
+path_scope:
+  enabled: true
+  outside_project:
+    write: deny
+    delete: deny
+protected_paths:
+  enabled: true
+  patterns:
+    - pattern: '(^|/)\.workflow/approved(/|$)'
+      reason: "Approved specification snapshot"
+    - pattern: '(^|/)\.workflow/approval\.json$'
+      reason: "Approval record"
+    - pattern: '(^|/)\.codex/AGENTS\.md$'
+      reason: "Global agent policy"
+    - pattern: '(^|/)\.claude/CLAUDE\.md$'
+      reason: "Global agent policy"
+# Leave unknown/parse_error and existing deny rules intact unless explicitly tightening.
