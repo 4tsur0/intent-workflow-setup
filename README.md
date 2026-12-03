@@ -1,3 +1,9 @@
+# Intent Workflow v5
+
+**新規セットアップはこちら: [macOS・Linux・WSL2 セットアップ](docs/SETUP-V5.md)**。コンテナを標準にし、公式CLI、署名付きロール、言語スキルを配布。以下は旧v4手順で、v5とは混ぜない。
+
+---
+
 # v4 更新（この節が旧説明に優先）
 
 Claude baseline Opus 5.5 medium。設定例のモデルIDは確認してマージ。Codexは6.2 Sol Medium、複雑な実行は6.2 Sol XHigh、探索6.2 Low、仕様・品質レビュー6.1 XHigh。Astra Highで設計、指定された独立レビューはXHigh。

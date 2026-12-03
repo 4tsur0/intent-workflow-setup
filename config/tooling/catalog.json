@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "stack": ["dev-stack"],
+    "migration": ["dev-stack", "dev-migration"],
+    "legacy-claude": ["unified-workflow"]
+  },
+  "skills": {
+    "dev-stack": ["codex","claude"],
+    "dev-migration": ["codex","claude"],
+    "unified-workflow": ["claude"]
+  },
+  "mcp": {
+    "default": [],
+    "optional": {
+      "openai-docs": {"transport":"http","url":"https://developers.openai.com/mcp","allowed_role":"manual-docs","automatic":false}
+    }
+  }
+}

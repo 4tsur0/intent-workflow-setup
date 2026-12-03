@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": ["Agent", "Bash", "Write", "Edit", "NotebookEdit", "WebSearch", "WebFetch"]
+  },
+  "enableAllProjectMcpServers": false
+}

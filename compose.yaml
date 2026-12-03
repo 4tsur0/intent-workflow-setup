@@ -1,0 +1,107 @@
+name: intent-workflow
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: runtime/Dockerfile
+    args:
+      BASE_IMAGE: ${IW_BASE_IMAGE:?Use --env-file runtime/images.lock.env or set IW_BASE_IMAGE}
+  image: intent-workflow-runtime:5
+  profiles: [runtime]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,mode=1777"]
+  pids_limit: 256
+  environment: &runtime-env
+    HOME: /state
+    CODEX_HOME: /state/codex
+    CLAUDE_CONFIG_DIR: /state/claude
+    IW_MODE: container
+    DISABLE_AUTOUPDATER: "1"
+x-trust: &trust
+  type: bind
+  source: ${IW_TRUST:-./runtime/subjects}
+  target: /trust
+  read_only: true
+  bind:
+    create_host_path: false
+x-input: &input
+  type: bind
+  source: ${IW_PROJECT:-./runtime/subjects}
+  target: /work
+  read_only: true
+  bind:
+    create_host_path: false
+services:
+  plan:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      IW_LANE: plan
+    volumes: [*input, "plan-state:/state"]
+    command: ["doctor", "plan"]
+  build:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      IW_LANE: build
+    volumes:
+      - type: bind
+        source: ${IW_PROJECT:-./runtime/subjects}
+        target: /work
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${IW_PROJECT:-./runtime/subjects}/.workflow/approved
+        target: /work/.workflow/approved
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${IW_PROJECT:-./runtime/subjects}/.workflow/config.json
+        target: /work/.workflow/config.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${IW_PROJECT:-./runtime/subjects}/.workflow/approval.json
+        target: /work/.workflow/approval.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${IW_PROJECT:-./runtime/subjects}/.workflow/approval.json.minisig
+        target: /work/.workflow/approval.json.minisig
+        read_only: true
+        bind:
+          create_host_path: false
+      - build-state:/state
+      - *trust
+    command: ["doctor", "implement"]
+  review:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      IW_LANE: review
+    volumes: [*input, *trust, "review-state:/state"]
+    command: ["doctor", "spec"]
+  cold:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      IW_LANE: cold
+    volumes: [*input, "cold-state:/state"]
+    command: ["doctor", "cold"]
+  offline:
+    <<: *runtime
+    network_mode: none
+    volumes: [*input, *trust]
+    environment:
+      HOME: /tmp
+      IW_MODE: container
+    command: ["verify"]
+volumes:
+  plan-state:
+  build-state:
+  review-state:
+  cold-state:

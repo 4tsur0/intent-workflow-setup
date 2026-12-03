@@ -1,0 +1,1 @@
+{"name":"intent-workflow-runtime","version":"5.0.0","private":true,"dependencies":{"@openai/codex":"0.173.0","@anthropic-ai/claude-code":"2.1.335"}}

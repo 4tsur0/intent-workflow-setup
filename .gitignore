@@ -18,3 +18,8 @@ approval.pub
 .omc/
 .omx/
 *.bak
+
+# v5 runtime (machine-specific inputs and isolated artifacts)
+runtime/node_modules/
+runtime/optional/node_modules/
+.intent-runtime/
