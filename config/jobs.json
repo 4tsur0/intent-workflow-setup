@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Tokyo",
+  "max_simultaneous_maintenance": 1,
+  "initial_policy": "disabled",
+  "jobs": [
+    {
+      "id": "release-monitor",
+      "trigger": "0 7 * * *",
+      "preferred_harness": "none",
+      "prompt": "jobs/release-monitor.md",
+      "enabled": false
+    },
+    {
+      "id": "research",
+      "trigger": "0 8 * * 2,5",
+      "preferred_harness": "agy",
+      "prompt": "jobs/research.md",
+      "enabled": false
+    },
+    {
+      "id": "global-ingest",
+      "trigger": "manual/on-new-source",
+      "preferred_harness": "codex",
+      "prompt": "jobs/global-ingest.md",
+      "enabled": false
+    },
+    {
+      "id": "project-learn",
+      "trigger": "manual/on-task-completion",
+      "preferred_harness": "codex",
+      "prompt": "jobs/project-learn.md",
+      "enabled": false
+    },
+    {
+      "id": "wiki-lint",
+      "trigger": "0 9 * * 6",
+      "preferred_harness": "codex",
+      "prompt": "jobs/wiki-lint.md",
+      "enabled": false
+    },
+    {
+      "id": "harness-audit",
+      "trigger": "0 10 1 * *",
+      "preferred_harness": "claude",
+      "prompt": "jobs/harness-audit.md",
+      "enabled": false
+    },
+    {
+      "id": "experiment",
+      "trigger": "manual/on-approved-candidate",
+      "preferred_harness": "native",
+      "prompt": "jobs/experiment.md",
+      "enabled": false
+    },
+    {
+      "id": "improvement-proposal",
+      "trigger": "manual/on-results",
+      "preferred_harness": "codex",
+      "prompt": "jobs/improvement-proposal.md",
+      "enabled": false
+    }
+  ],
+  "note": "Scheduling suggestions, not native scheduler config. Use one scheduler. No automatic API fallback, install, config change, publication or purchase."
+}

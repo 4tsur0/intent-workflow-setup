@@ -1,0 +1,5 @@
+# Agent environment
+
+This repository manages the shared environment and Global Wiki, not a task execution engine. Read the relevant section of `docs/00-ARCHITECTURE.md`, `wiki/index.md`, and the task's approved intent when needed. Prefer useful outcomes over prescribed reasoning rituals. Use the three official agent runtimes with their own approved authentication. Choose tools and collaboration when they help; do not add a role merely to follow a routine.
+
+Keep source-backed findings separate from hypotheses and observations. Store project-specific facts in the Project Wiki; never copy private project content to Global without authorization. Candidate tools are not automatically enabled. Propose changes to a reviewable branch and retain evidence; do not change approved intent, permissions, billing route or production config without explicit approval. Respect the existing sandbox, organizational requirements and security controls; stop and report denials. Avoid publishing, installing external code or enabling recurring jobs without approval. Use Plannotator to explore material choices and review changes.

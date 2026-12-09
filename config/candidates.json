@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "id": "brainstorming",
+      "axis": "micro",
+      "source": "https://github.com/obra/superpowers",
+      "skill": "brainstorming",
+      "measure": "提案の質・手戻り・質問負担",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "grill-with-docs",
+      "axis": "micro",
+      "source": "https://github.com/mattpocock/skills",
+      "skill": "grill-with-docs",
+      "measure": "意思決定の保持・用語矛盾",
+      "requires": [
+        "grilling",
+        "domain-modeling"
+      ],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "prototype",
+      "axis": "micro",
+      "source": "https://github.com/mattpocock/skills",
+      "skill": "prototype",
+      "measure": "判断時間・手戻り・提案の質",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "wayfinder",
+      "axis": "micro",
+      "source": "https://github.com/mattpocock/skills",
+      "skill": "wayfinder",
+      "measure": "未確定論点の追跡・長期構想",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "deep-interview",
+      "axis": "micro",
+      "source": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "skill": "deep-interview",
+      "measure": "要求充足・質問負担・曖昧性",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "cold-read",
+      "axis": "micro",
+      "source": "https://github.com/FBisca/agent-skills",
+      "skill": "cold-read",
+      "measure": "解釈誤差・見落とし・人間の修正",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "adversarial-review",
+      "axis": "micro",
+      "source": "https://github.com/openai/codex-plugin-cc",
+      "skill": null,
+      "measure": "真の欠陥検出・誤検出・修正費用",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "ponytail",
+      "axis": "micro",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "skill": "ponytail",
+      "measure": "過剰実装・保守性・受入条件",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "rtk",
+      "axis": "tools",
+      "source": "https://github.com/rtk-ai/rtk",
+      "skill": null,
+      "measure": "出力圧縮・証拠保持・成功率",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "headroom",
+      "axis": "tools",
+      "source": "https://github.com/headroomlabs-ai/headroom",
+      "skill": null,
+      "measure": "利用枠・意図保持・課金経路",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "llm-wiki-plugin",
+      "axis": "knowledge",
+      "source": "https://github.com/praneybehl/llm-wiki-plugin",
+      "skill": "llm-wiki",
+      "measure": "検索精度・更新負担・日本語・出典",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "llm-wiki-ivankuznetsov",
+      "axis": "knowledge",
+      "source": "https://github.com/ivankuznetsov/llm-wiki",
+      "skill": null,
+      "measure": "横断検索・同期・更新の複雑さ",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "context7",
+      "axis": "tools",
+      "source": "https://github.com/upstash/context7",
+      "skill": null,
+      "measure": "最新APIの正確さ・外部送信・費用",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "playwright-mcp",
+      "axis": "tools",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "skill": null,
+      "measure": "実動作証拠・成功率・実行権限",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "serena",
+      "axis": "tools",
+      "source": "https://github.com/oraios/serena",
+      "skill": null,
+      "measure": "コード探索精度・速度・維持費",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "orca",
+      "axis": "macro",
+      "source": "https://github.com/stablyai/orca",
+      "skill": null,
+      "measure": "3社認証・Worker・復元・キュー・Bots",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "paseo",
+      "axis": "macro",
+      "source": "https://github.com/getpaseo/paseo",
+      "skill": null,
+      "measure": "3社認証・Daemon・Schedules・復元",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "aionui",
+      "axis": "macro",
+      "source": "https://github.com/iOfficeAI/AionUi",
+      "skill": null,
+      "measure": "外部CLI・UI・Team・定期ジョブ",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "omnigent",
+      "axis": "macro",
+      "source": "https://github.com/omnigent-ai/omnigent",
+      "skill": null,
+      "measure": "native TUI・定期ジョブ・権限",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "plannotator-inbox",
+      "axis": "human",
+      "source": "https://github.com/backnotprop/plannotator",
+      "skill": null,
+      "measure": "再開・誤配送・人間の負担",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    }
+  ]
+}

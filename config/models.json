@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "claude-default",
+      "harness": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "purpose": "通常対話・探索・設計",
+      "status": "proposed-default"
+    },
+    {
+      "id": "claude-fable",
+      "harness": "claude",
+      "model": null,
+      "display": "Fable 5 family",
+      "effort": null,
+      "purpose": "高度な構想・設計比較",
+      "status": "candidate",
+      "unattended": false,
+      "note": "May require extra usage credits; select exact included model/effort in native UI. No noninteractive calls before verification."
+    },
+    {
+      "id": "codex-6.2sol-low",
+      "harness": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "purpose": "軽量調査",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.2sol-medium",
+      "harness": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "purpose": "通常実装",
+      "status": "proposed-default"
+    },
+    {
+      "id": "codex-6.2sol-xhigh",
+      "harness": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "purpose": "高難度",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.1sol-low",
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "purpose": "旧モデル比較",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.1sol-medium",
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "purpose": "旧モデル比較",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.1sol-xhigh",
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "purpose": "品質・保守性比較",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.2astra-high",
+      "harness": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "purpose": "難しい分析・設計",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.2astra-xhigh",
+      "harness": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "purpose": "重要な反証",
+      "status": "candidate"
+    },
+    {
+      "id": "agy-hydrogen",
+      "harness": "agy",
+      "model": null,
+      "display": "Gemini 4 Hydrogen",
+      "effort": null,
+      "purpose": "軽量調査候補",
+      "status": "candidate",
+      "note": "Select exact available slug and supported effort from agy models / native selector."
+    },
+    {
+      "id": "agy-carbon",
+      "harness": "agy",
+      "model": null,
+      "display": "Gemini 4 Carbon",
+      "effort": null,
+      "purpose": "通常作業候補",
+      "status": "candidate",
+      "note": "Select exact available slug and supported effort from agy models / native selector."
+    },
+    {
+      "id": "agy-neon",
+      "harness": "agy",
+      "model": null,
+      "display": "Gemini 4 Neon",
+      "effort": null,
+      "purpose": "高難度候補",
+      "status": "candidate",
+      "note": "Select exact available slug and supported effort from agy models / native selector."
+    }
+  ],
+  "note": "These are profiles for experiments, not executable launch configs. Exact models/effort, included quota and effective model are verified locally before use. No automatic routing."
+}

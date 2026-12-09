@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "mode": "subscription-only",
+  "additional_paid_usage": false,
+  "automatic_api_fallback": false,
+  "default_macro": "orca",
+  "macro_fallback_candidate": "paseo",
+  "wiki_backend": "markdown",
+  "wiki_plugin_candidate": "praneybehl/llm-wiki-plugin",
+  "fixed_development_workflow": false,
+  "human_approval": [
+    "material-intent-change",
+    "production-config-change",
+    "permission-change",
+    "install-external-code",
+    "enable-schedule",
+    "publish-or-push"
+  ],
+  "baseline": {
+    "optional_skills": [],
+    "optional_tools": [],
+    "compression": false,
+    "shared_auto_memory": false,
+    "jobs_enabled": false
+  },
+  "note": "Design declaration; not enforced by provider or launcher. Keep existing security controls. Validate each account/route in native UI."
+}
