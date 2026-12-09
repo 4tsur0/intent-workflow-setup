@@ -1,8 +1,0 @@
-# Merge into ~/.ouroboros/config.yaml after checking installed schema and auth.
-models:
-  pin: true
-llm:
-  backend: codex
-  qa_model: gpt-6.2-astra
-  permission_mode: default
-# Model ID example; confirm entitlement. QA effort is not pinned here.
