@@ -1,0 +1,6 @@
+# Optional starting point ONLY; old V5 pins, not latest or install-tested here.
+# Merge only into a deliberate mise config after reviewing official installers.
+[tools]
+"npm:@openai/codex" = "0.173.0"
+# The Claude npm package can require its own install script; do not blanket allow scripts.
+"npm:@anthropic-ai/claude-code" = { version = "2.1.335", allow_builds = ["@anthropic-ai/claude-code"] }

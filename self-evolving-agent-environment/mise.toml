@@ -1,0 +1,39 @@
+# Core management tools; existing official agent binaries stay untouched.
+[settings]
+lockfile = true
+
+[tools]
+node = "24"
+python = "3.12"
+uv = "latest"
+"npm:skills" = "1.9.1"
+
+[tasks.check]
+description = "Validate kit declarations (no network or AI)"
+run = "python scripts/kit.py check"
+
+[tasks.doctor]
+description = "Inspect binary paths and route/credential signals (no login or AI)"
+run = "python scripts/kit.py doctor"
+
+[tasks.test]
+description = "Run local tests"
+run = "python -m unittest discover -s tests -v"
+
+[tasks."project:init"]
+description = "Plan or explicitly apply non-overwriting project templates"
+run = "python scripts/kit.py init-project"
+
+[tasks."release:check"]
+description = "Explicit network opt-in needed: read public release metadata only"
+run = "python scripts/releases.py"
+
+[tasks."eval:compare"]
+description = "Summarize comparable baseline/candidate run records"
+run = "python scripts/evaluate.py"
+
+[tasks."skills:list"]
+run = "skills list --json"
+
+[tasks."skills:check"]
+run = "skills check"

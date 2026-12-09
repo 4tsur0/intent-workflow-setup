@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "experiment_id": "replace",
+  "case_id": "replace",
+  "pair_id": "replace",
+  "arm": "baseline",
+  "changed_axis": "micro",
+  "base_revision": "replace",
+  "input_sha256": "REPLACE_WITH_64_LOWERCASE_HEX",
+  "acceptance_sha256": "REPLACE_WITH_64_LOWERCASE_HEX",
+  "environment": {
+    "human": "replace: feedback surface and version",
+    "macro": "replace: tool/version and mode",
+    "micro": "replace: provider CLI/version, skills, policies",
+    "knowledge": "replace: wiki commit and retrieval mode",
+    "tools": "replace: MCP/RTK/Headroom and versions",
+    "model": "replace: effective model and effort"
+  },
+  "criteria": {
+    "AC-01": {
+      "status": "UNVERIFIED",
+      "evidence": "Missing evidence; replace with observed result and reference."
+    }
+  },
+  "billing_verified": null,
+  "extra_charge": null,
+  "controls_preserved": null,
+  "regressions": null,
+  "metrics": {
+    "elapsed_seconds": null,
+    "human_corrections": null,
+    "human_minutes": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "maintenance_minutes": null
+  },
+  "usage": {
+    "bucket": null,
+    "unit": null,
+    "method": null,
+    "delta": null
+  },
+  "notes": "Template only, not a completed experiment."
+}

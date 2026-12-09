@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "github_repositories": [
+    "openai/codex",
+    "anthropics/claude-code",
+    "stablyai/orca",
+    "getpaseo/paseo",
+    "iOfficeAI/AionUi",
+    "omnigent-ai/omnigent",
+    "backnotprop/plannotator",
+    "praneybehl/llm-wiki-plugin",
+    "ivankuznetsov/llm-wiki",
+    "vercel-labs/skills",
+    "jdx/mise",
+    "obra/superpowers",
+    "mattpocock/skills",
+    "FBisca/agent-skills",
+    "Yeachan-Heo/oh-my-claudecode",
+    "DietrichGebert/ponytail",
+    "rtk-ai/rtk",
+    "headroomlabs-ai/headroom",
+    "openai/codex-plugin-cc"
+  ],
+  "manual_sources": [
+    "https://claude.dev/blog/unhobbling-agent-harnesses/",
+    "https://code.claude.com/docs/en/overview",
+    "https://developers.openai.com/codex/",
+    "https://antigravity.google/docs/",
+    "https://antigravity.google/docs/faq/",
+    "https://orca.dev/docs/",
+    "https://paseo.sh/docs/",
+    "https://plannotator.ai/inbox/agents/",
+    "https://mise.jdx.dev/"
+  ],
+  "note": "Public metadata only. No token, no HTML crawling, no install. Release-less repos: manually review Git history; latest release may not reflect recent commits."
+}
