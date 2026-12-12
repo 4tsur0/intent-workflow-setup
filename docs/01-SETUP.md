@@ -36,7 +36,7 @@ mise run test
 | ハーネス | 公式導入 | 認証確認 | 初期モデル |
 |---|---|---|---|
 | Claude Code | [公式セットアップ](https://code.claude.com/docs/en/setup) | `claude auth status`、`claude auth login` | Opus 5.5 Medium |
-| Codex | [公式repo](https://github.com/openai/codex) | `codex login`（ChatGPTを選択）/ `codex login status`（対応版） | 6.2 Sol Medium |
+| Codex | [公式repo](https://github.com/openai/codex) | `codex login`（ChatGPTを選択）/ `codex login status`（対応版） | 6.3 Astra Medium |
 | Antigravity CLI | [公式Getting Started](https://antigravity.google/docs/getting-started/?tab=cli) | `agy`の公式サインイン、`agy models` | 実際に契約内で提供されるGeminiを選択 |
 
 macOS/Linux/WSLでは各公式インストーラーのURL・内容・配布元を人間が確認してから実行。Windowsでは公式Windowsインストーラーを利用。Antigravityの公式CLI installerは `https://antigravity.google/cli/install.sh` または `install.ps1`。未検証のダウンロードスクリプトをパイプで直接実行しない。`--version` で実バージョンを記録。初回は検証用ディレクトリで起動し、ワークスペース信頼は人間が判断する。
@@ -62,8 +62,10 @@ agy models
 
 ### Codex
 
+[初期設定と測定記録](qualification/codex-baseline.md)を参照。現行の[モデル比較](qualification/codex-astra.md)とv1.4第6章を確認し、[設定例](../config/native/codex.config.fragment.toml)は重複キーを避けてマージする。
+
 - ChatGPTログインとAPIキーの課金経路は異なる。`codex login` のブラウザ認証を選ぶ。APIキー、独自provider、API base URLの設定を誤って使用していないか確認。
-- `codex -m gpt-6.2-sol -c 'model_reasoning_effort="medium"'` は提供されている場合の例。UIやCLI実効設定でモデル/effortを確認。旧モデルを試す場合も同様。
+- `codex -m gpt-6.3-astra -c 'model_reasoning_effort="medium"'` は提供されている場合の例。UIやCLI実効設定でモデル/effortを確認。旧モデルを試す場合も同様。
 - 追加購入・自動追加クレジットを利用しない。枠を超えたらそのジョブはBlocked。プランの利用枠/購入履歴を見て試験前後を記録する。
 
 ### Antigravity
@@ -78,11 +80,37 @@ agy models
 
 ## 4. Plannotator、Macro Harness、Wiki
 
-- Plannotator導入・3社接続: [03-HUMAN-AND-MICRO](03-HUMAN-AND-MICRO.md)
-- Orca/Paseo比較と導入: [02-MACRO](02-MACRO.md)
+- Plannotatorの単体利用: [03-HUMAN-AND-MICRO](03-HUMAN-AND-MICRO.md)
+- Orcaの導入と代替候補: [02-MACRO](02-MACRO.md)
 - Global/Project Wikiの初期化: [04-WIKI](04-WIKI.md)
 
 グローバル設定には `config/global/instructions.md` と `config/native/` の必要な項目だけを手動マージ。認証・権限・フックの全設定を置換しない。Claude Codeは最小構成で起動し、claude.aiのコネクタ・同期プラグイン・同期Skill・任意のプラグインは必要なセッションだけで有効にする（[05-TOOLS-AND-MODELS](05-TOOLS-AND-MODELS.md#claude-code-最小構成で起動し必要なときだけ追加する)）。承認を外部アプリへ転送するフック（SSH Termのstagent等）は入れない。入れ子の非対話実行が止まる原因になる（[03](03-HUMAN-AND-MICRO.md#入れ子の非対話実行と承認)）。実行環境ごとにGitの外に実パスを保持する。新規プロジェクト用スクリプトは既存ファイルを変更しない。既存の `.agent-env/.gitignore` がある場合は `local.json` と `runs/` が除外されていることをコミット前に確認。
+
+### 新しいプロジェクトへの最小配置
+
+配置だけならPython 3.9以上で動く [agent-project-init](../scripts/agent-project-init) を使う。初回だけ環境管理リポジトリのルートから次を実行すると、ほかのディレクトリでもコマンド名で呼び出せる。すでに登録してあれば不要。`~/.local/bin` はPATHに含める。
+
+```sh
+mkdir -p "$HOME/.local/bin"
+ln -s "$PWD/scripts/agent-project-init" "$HOME/.local/bin/agent-project-init"
+```
+
+新しいプロジェクトのルートで実行する。ディレクトリを引数に指定してもよい。
+
+```sh
+agent-project-init          # 作成予定を表示
+agent-project-init --apply  # 不足ファイルだけ作成し、続けて検査
+agent-project-init --check  # 書き込まずに検査
+```
+
+| 構成 | プロジェクトに置くもの |
+|---|---|
+| 標準 | 短い `AGENTS.md`、それを参照する `CLAUDE.md`、`wiki/` の索引・設計・意思決定・教訓・履歴 |
+| `--full` | 上記に加えて `AGENT-ENVIRONMENT.md`、`intents/`、`raw/`、`.agent-env/`。Git管理下のルートで使用 |
+
+標準構成ではGlobal Wikiの参照先をグローバル指示に任せ、端末固有のパスを配布しない。既存ファイルは保持するので、独自の指示にWikiへの導線があるか確認する。既存のWikiが別の場所にある場合は索引から相対リンクで参照する。標準構成から `agent-project-init --full --apply` で追加配置できる。拡張後も既存の指示・索引は保持される。`--full --check` はGlobal参照先とGit除外も検査する。従来の `scripts/kit.py init-project` は従来どおり拡張構成を配置する。
+
+スクリプトは環境管理リポジトリに置いたまま使う。移動やブランチ切り替えでリンク先が消えるとコマンドは使えなくなる。プロジェクト側のMarkdownはそのまま利用できる。ツールの新規インストール、コミット、外部送信、ジョブ登録は行わない。
 
 ## 5. Gitへの登録
 

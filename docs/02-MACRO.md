@@ -1,4 +1,8 @@
-# 02 | Macro Harnessの選定・運用
+# 02 | 採用済みのOrcaと代替候補
+
+2026-12-12、本人の決定により**Orcaを標準のMacro Harnessとして採用**。会話、進捗、独立セッションと判断待ちを集約する。Plannotatorは文書の注釈と差分確認に使う。直接起動した公式CLIの試験は単体の比較基準として扱う。
+
+この端末ではOrca 1.4.308の署名と公証、CLI起動、一時環境でのヘッドレス接続・停止を確認済み。GUI、Codexへの実際の引き渡し、復元、OrchestrationとBotsは個別に[受入確認](08-ACCEPTANCE.md)する。台帳のenabledは採用範囲を表す。自動起動や定期実行の許可は含まない。
 
 ## 何を任せるか
 
@@ -15,15 +19,15 @@ Task/Job/Worker/Session/Workspace/Scheduleの管理。エージェントの推�
 | 作業分離 | worktree | worktree | Teamのshared folder | 設定・workspace依存 |
 | 主なリスク | 実験機能が未提供の場合・既定権限 | SDKによるplugin/hook差、Daemon認証差 | 外部と内蔵agentの差・共有書込 | SDK/APIとnativeの取り違え・機能重複 |
 
-厳格FIFOキュー、依存関係、キャンセル、永続状態、3社の機能同等性は個別テストが必要。現在はOrcaが第一候補。採用に失敗した場合はPaseo、次にAionUi/Omnigentを同じテストで比較。複数を常用しない。いずれも要件を満たさなければ公式CLI＋Gitタスク記録から開始する。TAKT pureはキューが不足する場合に限り再検討。
+厳格FIFOキュー、依存関係、キャンセル、永続状態、3社の機能同等性は個別テストが必要。Orcaで要件を満たせない場合に限り、Paseo、次にAionUi/Omnigentを同じテストで比較。複数を常用しない。いずれも要件を満たさなければ公式CLI＋Gitタスク記録から開始する。TAKT pureはキューが不足する場合に限り再検討。
 
-## A. Orca（初期候補）
+## A. Orca（採用済み）
 
 1. [公式repo](https://github.com/stablyai/orca) または [公式サイト](https://orca.dev/) から対象OSの正式リリースを確認して導入。初期設定で自動開始される外部連携を確認。
 2. Settings → Agents: Claude/Codex/Antigravityを認識。既存CLIの正式なパスと通常の引数を指定。手動の権限設定を選ぶ。Yolo/Full accessは採用しない。別のチャット権限設定やBot単位の権限も確認。
 3. Chat/BotsのLook around、Memory upkeepは初期OFF（Wikiの重複・利用枠消費を避ける）。自動課金、未承認MCP、外部コネクタを有効にしない。
 4. テストrepoで各CLIを起動し、Plannotator往復、実モデルとEffort、認証、サンドボックスを確認。`orca status --json` は稼働中のOrcaに接続する。
-5. Orchestrationは実験機能。公開資料ではExperimental設定を有効にする手順がある一方、パネル/切替が一時利用できないと記載されている。導入版で利用可能な場合だけ使用。使えなければ普通のセッション・worktree管理を試すかPaseoへ。非公開設定や制限を回避しない。
+5. Orchestrationは実験機能。公開資料ではExperimental設定を有効にする手順がある一方、パネル/切替が一時利用できないと記載されている。導入版で利用可能な場合だけ使用。使えなければOrcaの通常セッションとworktreeを利用する。非公開設定や制限を回避しない。
 
 [Orchestration公式](https://orca.dev/docs/cli/orchestration) のCLI例（利用可能な版・Run内で人間が実行。IDとmodelは実際の値に置換）：
 
@@ -52,7 +56,7 @@ Worker間連絡はOrcaの提供するtask/dispatch/messageを使う。短い独�
 
 1. Settings → Providersで3社を検出し、診断レポートで実バイナリとモデル・thinking level・接続方式を確認。特に [Antigravity](https://paseo.sh/docs/supported-providers/antigravity) は `agy acp` 対応版を使用。DaemonをSSHから起動した場合、デスクトップと異なるGoogleログインが選ばれる可能性がある。公式の再ログイン手順で解決し、トークンをコピーしない。
 2. 各providerの権限を通常/plan/read-onlyなど必要な範囲に設定。SDK/ACPで既存プラグイン・Hooksが失われないかを検査。サブスク認証の第三者仲介にならない経路のみ採用。問題があれば該当providerは公式CLI直接利用。
-3. セッション再開、委譲、worktree、Inboxへの応答を実機テスト。タスクキュー機能が足りるかは試験で判定。
+3. セッション再開、委譲、worktree、質問への応答を実機テスト。タスクキュー機能が足りるかは試験で判定。
 4. [Schedules](https://paseo.sh/docs/schedules) / [CLI](https://paseo.sh/docs/schedules-cli) に従い、独立した新規セッションを作るScheduleを1件だけ登録して動作確認。Heartbeatは既存セッションを継続するため、通常の新規情報調査には使用しない。実際のCLIのhelpとモデルリストを優先。`paseo reload` は設定変更時に必要な版で使用。
 
 ## C. AionUi / Omnigent
@@ -62,4 +66,20 @@ Worker間連絡はOrcaの提供するtask/dispatch/messageを使う。短い独�
 
 ## 共通の運用
 
-作業タスクには `templates/handoff.md` の最低限を含め、承認済みIntentのパスとリビジョン、成果物の保存先を明記する。必要な情報だけ渡し、別Workerへ全会話を転送しない。完了は結果とテスト証拠で判定する。タスク履歴の移行は、終了/停止→成果物・Intent・証拠の整理→新しいMacroへ登録。セッションDBや認証情報を他製品へコピーしない。Macro本体は比較実験で選ぶため、設定の自動適用は同梱しない。
+作業タスクには `templates/handoff.md` の最低限を含め、承認済みIntentのパスとリビジョン、成果物の保存先を明記する。必要な情報だけ渡し、別Workerへ全会話を転送しない。完了は結果とテスト証拠で判定する。タスク履歴の移行は、終了/停止→成果物・Intent・証拠の整理→新しいMacroへ登録。セッションDBや認証情報を他製品へコピーしない。代替候補への変更は比較結果と本人の承認に基づく。
+
+## Orca Mobileを同じLANから使う
+
+この端末では、通常のデスクトップが起動していないときに公式のヘッドレスサーバーを使う。PC側のプライベートIPv4だけで待ち受け、公開接続とRelay、デスクトップ操作の付与は使わない。ペアリングしたスマホは端末を操作できるため、信頼できるLANと本人の端末に限る。
+
+1. `orca status --json` で稼働中か確認する。稼働中なら二重起動しない。
+2. 停止中のMacで起動する場合は、下記の `LAN_IP` を現在のプライベートIPv4に置き換える。専用のtmuxセッションで実行する。
+3. 別のターミナルで `orca pair --mobile --address LAN_IP` を実行する。同じLANのスマホでOrca Mobileの **Pair** を開き、表示されたQRを読み取る。QRやリンクは共有・コミットしない。
+4. `orca pair devices` で登録を確認する。端末を紛失した場合は `orca pair revoke <id>` で解除する。
+
+```sh
+ORCA_SERVE_RUNTIME=orcad tmux -L orca-mobile-lan -f /dev/null new-session -d -s orca-mobile \
+  'exec orca serve --bind LAN_IP --port 6768 --refuse-public --no-pairing'
+```
+
+停止は `tmux -L orca-mobile-lan send-keys -t orca-mobile C-c`。Macの再起動時に自動で立ち上がる設定はしていない。IP変更時は待受先を確認し、新しいアドレスで起動する。[公式のモバイル手順](https://orca.dev/docs/mobile)・[サーバーの設定](https://orca.dev/docs/remote-servers)

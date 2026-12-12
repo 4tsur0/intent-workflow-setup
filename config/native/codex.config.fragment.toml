@@ -1,7 +1,11 @@
 # Merge into the existing file only after confirming the model in your account.
 # Do not replace provider, sandbox, approval policy, hooks or managed config.
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 4
 
 # Native auto memory stays off; Global/Project LLM Wiki is the memory base.
 # Merge into existing [features] / [memories] tables instead of duplicating them.

@@ -12,7 +12,7 @@
 
 ```mermaid
 flowchart TB
-  H[Human / Plannotator] <--> M[Macro: Orca or Paseo]
+  H[Human / Plannotator] <--> M[Macro: Orca]
   M <--> C[Claude Code]
   M <--> O[Codex]
   M <--> A[Antigravity CLI]
@@ -28,12 +28,12 @@ flowchart TB
 
 | 対象 | 役割 | 初期実装 | 変更可能なもの |
 |---|---|---|---|
-| L1 Human | 方向・判断・承認 | Plannotator Inbox + CLIの対話 | 質問の表現、試作の有無、確認回数 |
-| L2 Macro | 仕事の生存期間・観測 | Orcaを第一候補、Paseoを比較 | UI/キュー/Job/Worker管理 |
+| L1 Human | 方向・判断・承認 | Orcaの対話とPlannotatorの注釈・レビュー | 質問の表現、試作の有無、確認回数 |
+| L2 Macro | 仕事の生存期間・観測 | Orca採用済み。Paseo等は代替候補 | UI/キュー/Job/Worker管理 |
 | L3 Micro | 推論・問題解決 | 3社の公式ランタイム | Skill・指示・ネイティブ機能 |
 | L4 Knowledge | 知識の蓄積 | Markdown + LLM Wiki候補 | 検索・更新・グラフ・索引 |
-| +1 Tools | 実際の能力 | ネイティブCLI + Inbox | MCP、LSP、ブラウザ、圧縮 |
-| +2 Model | 賢さ・資源 | Claude Opus 5.5 Medium、Codex 6.2 Sol Medium（希望値） | 提供されるモデル、Effort、利用枠 |
+| +1 Tools | 実際の能力 | ネイティブCLI + 必要時のレビュー | MCP、LSP、ブラウザ、圧縮 |
+| +2 Model | 賢さ・資源 | Claude Opus 5.5 Medium、Codex 6.3 Astra Medium | 提供されるモデル、Effort、利用枠 |
 
 6対象の実際のバージョンは実験記録に残す。Gitの設定台帳は決定の記録であり、Macro Harnessのネイティブ設定スキーマではない。認証、権限、課金、スケジューラーは各公式UI/CLIで設定し、結果を確認してから台帳へ反映する。
 

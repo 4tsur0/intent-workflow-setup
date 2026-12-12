@@ -7,7 +7,7 @@ applies_to: Claude Code 2.1.345 / Codex CLI 0.177.1 / codex-plugin-cc v1.0.6 (db
 ---
 # Claude Code・Codex相互呼び出しと最小起動の検証
 
-この環境repoで管理する1台のmacOSでの観測。一般化した知見は[Global Wiki](../index.md)側の「Claude Code・Codexの連携と最小起動」に置く。
+この環境repoで管理する1台のmacOSでの観測。一般化した知見は[Claude Code・Codexの連携、最小起動、worktreeでの受け渡し](../harness/claude-codex-collaboration.md)にまとめた。
 
 ## 1. Claude→Codexが230秒止まった原因（観測）
 

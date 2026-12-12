@@ -24,7 +24,7 @@
 | [Paseo Schedules](https://paseo.sh/docs/schedules) / [CLI](https://paseo.sh/docs/schedules-cli) | ScheduleとHeartbeatの区別 |
 | [AionUi ACP](https://github.com/iOfficeAI/AionUi/wiki/acp-setup) / [README](https://github.com/iOfficeAI/AionUi) | 外部CLIとbuilt-in差、Teamのshared workspace |
 | [Omnigent](https://github.com/omnigent-ai/omnigent) / [Scheduled Tasks](https://omnigent.ai/docs/build/scheduled-tasks) | native優先、schedule時の権限 |
-| [Plannotator repo](https://github.com/backnotprop/plannotator) | installerとInbox、注釈、レビュー |
+| [Plannotator repo](https://github.com/backnotprop/plannotator) | installer、注釈、レビュー（Inboxはv1.4で廃止） |
 | [Plannotator Claude](https://plannotator.ai/inbox/agents/claude-code/) / [Codex](https://plannotator.ai/inbox/agents/codex/) / [Antigravity](https://plannotator.ai/inbox/agents/antigravity/) | 各接続手順・再開・Windows/one-shot制約 |
 | [LLM Wiki plugin](https://github.com/praneybehl/llm-wiki-plugin) | global/project、local runtime、graph、learn/evolveと費用注意 |
 | [LLM Wiki comparison](https://github.com/ivankuznetsov/llm-wiki) | 比較候補。統合未検証 |
@@ -35,7 +35,7 @@
 | [OMC](https://github.com/Yeachan-Heo/oh-my-claudecode) | Deep Interview試験候補、ランタイム依存に注意 |
 | [Cold Read](https://github.com/FBisca/agent-skills) | 独立読解候補 |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | 簡素化Skill、hookを含む導入は別試験 |
-| [RTK](https://github.com/rtk-ai/rtk) / [installation](https://github.com/rtk-ai/rtk/blob/develop/docs/guide/getting-started/installation.md) | ログ圧縮候補。global hookを初期OFF |
+| [RTK](https://github.com/rtk-ai/rtk) / [installation](https://github.com/rtk-ai/rtk/blob/develop/docs/guide/getting-started/installation.md) | ログ圧縮。1.3.0のglobal hookを登録済み（条件付き採用、評価継続） |
 | [Headroom proxy](https://github.com/headroomlabs-ai/headroom/blob/main/docs/content/docs/proxy.mdx) | proxy再利用、認証・加工の実機確認が必要 |
 
 以前のV5パッチは参考として設計境界を維持した（固定roles、digest、review/cold/buildレーンを簡素化）。この配布物では既存repoを書き換えていない。各候補の最新releaseそのものの取得・実行、全モデルの直接ベンチマーク、課金検証は行っていない。`scripts/releases.py` に初期allowlistを入れたがネットワーク実行は未実施。

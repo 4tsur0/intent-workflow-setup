@@ -40,8 +40,8 @@ python3 scripts/releases.py --network       # 明示的に公開GitHub APIを取
 
 | 変更軸 | Baseline | 候補例 | 主な指標 |
 |---|---|---|---|
-| Human | 通常の対話 | Inbox質問/試作 | 方向修正・判断時間・誤配送 |
-| Macro | 公式CLI直起動または現行Macro | Orca/Paseo/AionUi/Omnigent | 復元、Job重複、進捗正確性、設定負担 |
+| Human | 通常の対話 | Orcaでの質問・Plannotatorでの試作確認 | 方向修正・判断時間・誤配送 |
+| Macro | Orca（採用済み）と公式CLI単体 | Paseo/AionUi/Omnigent | 復元、Job重複、進捗正確性、設定負担 |
 | Micro | 同じモデルのnative | Brainstorming/Grill/Prototype/Wayfinder/Deep Interview/Cold Read/反証/Ponytail | 受入条件、誤読、真の欠陥、保守性 |
 | Knowledge | Markdown | Wiki plugin検索/learn | 出典正確性、古い情報、再調査、更新負担 |
 | Tools | native出力/検索 | RTK、Headroom、MCP | 情報欠落、失敗率、時間、利用枠 |

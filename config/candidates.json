@@ -100,9 +100,10 @@
       "skill": null,
       "measure": "出力圧縮・証拠保持・成功率",
       "requires": [],
-      "status": "candidate",
-      "revision": null,
-      "enabled": false
+      "status": "conditional",
+      "revision": "1.3.0",
+      "enabled": true,
+      "note": "グローバルPreToolUseフックを登録済み。原本出力との比較評価を継続"
     },
     {
       "id": "headroom",
@@ -177,9 +178,9 @@
       "skill": null,
       "measure": "3社認証・Worker・復元・キュー・Bots",
       "requires": [],
-      "status": "candidate",
-      "revision": null,
-      "enabled": false
+      "status": "adopted",
+      "revision": "1.4.308",
+      "enabled": true
     },
     {
       "id": "paseo",
@@ -221,9 +222,10 @@
       "skill": null,
       "measure": "再開・誤配送・人間の負担",
       "requires": [],
-      "status": "candidate",
+      "status": "rejected",
       "revision": null,
-      "enabled": false
+      "enabled": false,
+      "note": "v1.4: Orcaに一本化。Plannotatorはannotate/reviewの単発利用のみ"
     },
     {
       "id": "claude-ai-connectors",
