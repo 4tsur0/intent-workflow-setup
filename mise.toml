@@ -20,6 +20,10 @@ run = "python scripts/kit.py doctor"
 description = "Run local tests"
 run = "python -m unittest discover -s tests -v"
 
+[tasks."branch:audit"]
+description = "List merged branches and worktrees to clean up (read-only)"
+run = "git fetch --prune --quiet origin || true; echo '== merged into main (safe to delete with git branch -d)'; git branch --merged main | grep -v -E '^[*+]? *main$' || true; echo '== not merged into main'; git branch --no-merged main || true; echo '== worktrees'; git worktree list"
+
 [tasks."project:init"]
 description = "Plan or explicitly apply non-overwriting project templates"
 run = "python scripts/kit.py init-project"
