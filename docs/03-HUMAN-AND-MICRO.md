@@ -75,16 +75,33 @@ plannotator annotate /absolute/path/to/draft.md
 
 ## 3社の連携
 
-原則Macroのtask/workerで委譲し、各CLIを独立に起動する。Claudeから直接Codexを使う場合には [OpenAI公式codex-plugin-cc](https://github.com/openai/codex-plugin-cc) を任意導入できる。
+原則Macro（Orca）のtask/workerで委譲し、各CLIを独立に起動する。Claudeから直接Codexを使う場合は、[OpenAI公式codex-plugin-cc](https://github.com/openai/codex-plugin-cc) を使う。導入は済んでいて、既定ではOFF（[05](05-TOOLS-AND-MODELS.md#claude-code-最小構成で起動し必要なときだけ追加する)）。
 
-```text
-/plugin marketplace add openai/codex-plugin-cc
-/plugin install codex@openai-codex
-/reload-plugins
-/codex:setup
+| 経路 | 使い方 | 向いている用途 |
+|---|---|---|
+| Orcaのworker（標準） | `orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort medium --spec-file task.md`。起動後はターンを終え、`worker_done` で呼び戻される | 長い作業、並行作業、承認が必要な作業（承認はOrcaの画面で人間が行う） |
+| codex-plugin-cc | `claude --settings '{"enabledPlugins":{"codex@openai-codex":true}}'` で起動し、`/codex:review`、`/codex:adversarial-review`、`/codex:rescue --model gpt-6.2-sol --effort low ...` | Claudeのセッションからの短いレビュー・調査・委譲 |
+| `codex exec` | `codex exec --ephemeral --skip-git-repo-check --sandbox read-only -m gpt-6.2-sol -c 'model_reasoning_effort="low"' -o out.txt '<prompt>'` | スクリプトからの単発の照会。承認が必要になると即座に拒否されて終わる |
+| Codex → Claude | `claude -p --model <id> --effort <level> --tools '' --no-session-persistence --output-format json '<prompt>'` | ツールを使わない単発の照会 |
+
+導入（承認とソースのレビューの後。レビュー済みのcommitを固定する）:
+
+```sh
+claude plugin marketplace add 'https://github.com/openai/codex-plugin-cc.git#<REVIEWED_COMMIT>' --scope user
+claude plugin install codex@openai-codex --scope user
+claude plugin disable codex@openai-codex   # 既定OFF
 ```
 
-レビューは `/codex:review`、独立した反証候補は `/codex:adversarial-review`、調査や明示された実装委譲は `/codex:rescue`。背景ジョブは `/codex:status`、`/codex:result`、`/codex:cancel` で管理。既存Codex公式ログインと承認範囲を確認。常時review gateは初期OFF。Macroとpluginで同じJobを二重管理しない。Pluginが新規Codexをインストールしようとしたら、既存の管理下CLIを先に確認。
+2026-12-12にcommit `db52e28`（v1.0.6）で確認した内容: Apache-2.0、実行時の依存パッケージなし、ローカルの `codex` とChatGPTログインをそのまま使う。レビューは `read-only`、`rescue` は `--write` を付けたときだけ `workspace-write`。どちらも `approvalPolicy: never` で人間に承認を求めず、Codexのサンドボックスの範囲内で動く。Stopフックのreview gateは初期OFFのまま有効にしない（利用枠を早く消費するため）。`/codex:setup` は `ready: true`、`/codex:review` は合成リポジトリの不具合（P1）を25秒で検出した。`task --model gpt-6.2-sol --effort low` の指定は、Codexのセッション記録に反映された。Pluginが新しくCodexをインストールしようとしたら、既存の管理下CLIを先に確認する。Macroとpluginで同じJobを二重管理しない。
+
+### 文脈を渡す委譲と独立レビュー
+
+- 文脈を渡す委譲: 目的、制約、証拠の場所をspecやプロンプトに明示して渡す。続きを頼むなら同じworkerへ `send`、`/codex:rescue --resume`、`codex exec resume`。Claudeのセッションの文脈をそのまま渡すときは `/codex:transfer`。
+- 独立レビュー: 毎回新しく起動し（新しいworker、`--fresh`、`--ephemeral`）、仕様と差分だけを渡す。実装者の会話や他の評価者の結論は渡さない。合成テストでは、新しく起動したレビュアーは過去の文脈を知らずに `NONE` と答えた。
+
+### 入れ子の非対話実行と承認
+
+非対話の `claude -p` が承認の必要なツール（Bash等）を使おうとすると、承認する人がいないので拒否される。許可する範囲を広げて回避しない。子に必要な操作は親が行うか、Orcaのworkerに任せる。どうしても必要なら、人間の承認を得て `--allowedTools 'Bash(<限定したコマンド>)'` のように範囲を絞って渡す。SSH Termのstagentのように承認を外部アプリへ転送するフックがあると、子の承認依頼が親のセッション宛てに送られて、答えが無いまま待ち続ける（2026-12-12に230秒のタイムアウトを観測）。stagentを外した後は、同じ操作が3秒で拒否されて終わることを確認した。
 
 Antigravityを他agentから利用する場合、Macroのworker/session、または公式 `agy` / `agy acp` の対応するインターフェースを使う。生の推論APIに転用しない。逆方向の委譲はMacroが標準窓口となる。公式CLIの各goal機能を利用するかは主担当の判断。OMC/OMX/Ouroborosは現時点で常時導入しない。
 

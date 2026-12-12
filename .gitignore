@@ -17,6 +17,22 @@ mise.local.toml
 mise.local.lock
 mise.*.local.toml
 mise.*.local.lock
+
+# Local OS, editor and agent settings
+.DS_Store
+*.swp
+*.swo
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Local caches. Keep reviewed mise.lock and .mise/locks eligible for tracking.
+/.mise/cache/
+/.mise/tmp/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 __pycache__/
 *.pyc
 .venv/
