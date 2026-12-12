@@ -334,7 +334,7 @@ Haikuやその他のモデルは今回の通常の候補範囲から外す。組
 
 APIの公式資料ではTerra 6.1、Luna 6はLow / Medium / High / XHigh / Maxをサポートし、TerraとLunaにはNoneもある。[R34] 一方、Codexの表示・実行可能な設定はモデル・CLI版・契約で異なる。全Effort対象のモデルでは `/model` で確認したものをすべて個別の候補とし、None、Max、Ultra等も**そのモデルで利用可能な純粋なEffortである場合に限って**登録する。Ultraが複数Agentを起動するモードである場合は、単一モデルのEffort実験から分離する。[R05, R33–R34] API資料を理由にAPI認証へ切り替えない。
 
-通常の親の初期値は6.3 Astra Medium。6.2 Sol Lowは狭い調査、XHighは難所の比較開始点、6.1 Sol XHighは品質・別視点の比較開始点とする。ただし、これらは用途の仮説であり、固定の役割・自動勝者ではない。Astra、Terra、Lunaの推奨Effortや仕事の割当は、現行Epochの比較結果から決める。
+通常の親は6.3 Astra Medium。[選択の目安](../wiki/models/current.md)を参考に、6.2 Sol Low / Mediumを限定調査や検証しやすい修正、Sol XHighを文脈を保った深掘り、6.1 Sol XHighを別視点の比較に使える。ただし、これらは用途の仮説であり、固定の役割・自動勝者ではない。Astra、Terra、Lunaの推奨Effortや仕事の割当は、現行Epochの比較結果から決める。
 
 #### 4.2.4 Antigravity
 
@@ -361,6 +361,8 @@ Native Subagentの`inherit` / `flash` / `pro`は実モデル名ではなく階�
 他のモデル・サービスにも同じSubscription-onlyを適用する。Codexの追加クレジット、AntigravityのAI Credit Overages等を確認し、使い切った場合は追加購入・従量APIへの切替ではなく待機・中断・許可済み候補への委譲を行う。**実際の課金経路を確認できない組合せは、性能評価のためにも起動しない。**
 
 #### 4.2.6 モデル選択の基本戦略
+
+Codexの親は、単独で続ける、並列に進める、ネイティブの子に任せる、Claude CodeやAntigravityのGeminiに渡す、という選択肢を同列に検討する。どれも通常の選択で、起動数の目標や事前の失敗条件は設けない。モデルとEffortは担当する仕事ごとに選ぶ。実行環境が選択をサポートしない場合は、指定値と実効値を区別し、未確認の経路を使わない。
 
 親は候補範囲と現行EpochのWiki推奨を見て、タスクの難度、失敗時の影響、分割可能性、得意なツール、利用枠、残り時間、過去の実測を踏まえて最適な構成を決める。モデル・Effortの名称が同じでも、別の提供元や世代で同じ推論量・費用を意味しない。
 
@@ -498,6 +500,8 @@ RTKは必要な原本を保存できる範囲のツール出力削減候補、He
 <a id="cascade"></a>
 
 ### 4.9 検証に基づくCascade：昇格の採算を確認する
+
+十分な性能が見込めるモデルでは、合否を確かめやすい仕事ほど低めのEffortから試す。これは新しい作業や委譲先を選ぶときの目安であり、既存の親セッションを毎回Lowに切り替える手順ではない。推論不足なら同じモデルの許可された範囲でEffortを上げ、同じ合格条件で確かめ直す。それでも不足が残れば、どの情報・操作・確認手順が足りないかを特定し、補えるツールやSkillを一つずつ検討する。既存の検索・テストや作業に不可欠なツールは最初から使える。新規導入・権限変更は従来の承認範囲を守る。
 
 初回から高難度・高リスクと判断できる場合は十分な設定を使う。初回の失敗を信頼できる方法で検出できる場合は、承認済みの低負荷または標準プロファイルから始めるCascadeを検討する。Opus Low、最新Sol High、固定6.1 SolのXHigh以外、Hold中のFable/Carbon等をこのために解禁しない。
 
@@ -1090,7 +1094,7 @@ OrcaのRemote ServerでAIを動かす場合、Plannotatorも対象ファイル�
 
 ### 10.1 推奨する常設指示（コピペ用・英語）
 
-以下をGlobalの既存指示ファイルに追記する。これを超える詳細な例やモデル一覧はGlobal Wikiへ置き、必要時に読む。長い指示を全Agentに常時注入しない。
+以下は設計意図を示す例。通常は[短い共通指示](../config/global/instructions.md)を既存の指示にマージし、重複する段落は追加しない。これを超える詳細な例やモデル一覧はGlobal Wikiへ置き、必要時に読む。長い指示を全Agentに常時注入しない。
 
 ```markdown
 ## Adaptive autonomous collaboration
@@ -1101,17 +1105,17 @@ Keep one accountable owner and coherent context for each continuous task.
 For independent new work, start the appropriate official harness directly;
 do not create a supervising agent merely to forward a request.
 
-Actively identify valuable parallel work, context isolation, alternative
-hypotheses, and fresh verification. Use native subagents for bounded work;
-use Orca for independent sessions, cross-harness workers, separate
-worktrees, or ownership handoffs. Keep trivial or tightly coupled work
-local. Use the installed Orca guides for orchestration operations.
+Choose among working directly, parallel work, native subagents and
+delegation to another approved official CLI. Delegate proactively when
+valuable, including at the outset. No route or worker count is required.
+Keep ownership clear and use Orca for independent sessions and handoffs.
 Consider the entire cost: all attempts and workers, quota, context rebuild,
 coordination, human time, and rework. Avoid duplicate investigations.
-Fix missing inputs, tools, and verification before escalating effort.
-Use a verified low-load or standard profile when appropriate; start
-stronger for high-risk or genuinely difficult work. Escalate selectively
-on concrete evidence. Use Advisor, Critique, or independent Fusion only
+Use existing evidence and tests early. Prefer lower effort on a capable
+model when verification is cheap. For reasoning gaps, raise effort and
+recheck before considering extra tools or skills. Address missing inputs
+directly. Start stronger when risk or difficulty warrants it.
+Use Advisor, Critique, or independent Fusion only
 when their expected benefit warrants their cost. Do not force a panel.
 
 Read the approved model policy and current-epoch recommendations when
@@ -1148,7 +1152,7 @@ Human approval is required for production configuration, model scope,
 hold release, and security or billing policy changes.
 ```
 
-この指示は「委譲を許可するだけ」よりも積極的だが、固定の人数・役割・工程を要求しない。単独実行を比較の基準としつつ、Direct、Native、Orca、Cascade、Advisor、Critique/Fusionを自律選択する。詳細な費用表や研究資料はWikiから必要時に読む。モデル系列・Effortの範囲・固定例外・保留状態は人間が定義し、最新世代の追跡と範囲内の選択は自律化する。人間による意思決定、権限の境界、完了条件を明確にする。Codexでは特に、Native Subagentを使うことを指示している点が重要である。
+この指示は「委譲を許可するだけ」よりも積極的だが、固定の人数・役割・工程を要求しない。単独実行を比較の基準としつつ、Direct、Native、Orca、Cascade、Advisor、Critique/Fusionを自律選択する。詳細な費用表や研究資料はWikiから必要時に読む。モデル系列・Effortの範囲・固定例外・保留状態は人間が定義し、最新世代の追跡と範囲内の選択は自律化する。人間による意思決定、権限の境界、完了条件を明確にする。Codexでは親が自律的に子を使う判断も、単独で完了する判断もできるようにする。
 
 ### 10.2 設置先と共有方法
 
@@ -1160,7 +1164,7 @@ hold release, and security or billing policy changes.
 
 共通指示の正本はGlobal環境用Gitリポジトリの `config/global/instructions.md` 等に1つ置き、人間が確認して各公式設定へ同期する。ProjectにはそのProjectのビルド・テスト方法、要件、禁止事項などだけを追加する。同期のために独自のAgent実行エンジンは作らない。
 
-Wikiの絶対パスや実際の参照先を各環境に合わせて指示ファイルへ記載する。モデル選択ルールの正本（`config/models.yaml`等）と`wiki/models/current.md`（現行Epochの推奨）の場所も明示する。後述のモデルポリシーを参照できない場合は、承認済みの通常Baselineだけを使い、未確認モデルを起動しない。Global WikiにProjectの秘密や業務データを移さない。既存設定に管理者の制約がある場合は常にそれを優先する。
+Wikiの絶対パスや実際の参照先を各環境に合わせて指示ファイルへ記載する。[候補台帳](../config/models.json)と[現行の選択ガイド](../wiki/models/current.md)の場所も明示する。後述のモデルポリシーを参照できない場合は、承認済みの通常Baselineだけを使い、未確認モデルを起動しない。Global WikiにProjectの秘密や業務データを移さない。既存設定に管理者の制約がある場合は常にそれを優先する。
 
 ### 10.3 Workerへのハンドオフテンプレート
 
@@ -1756,7 +1760,7 @@ Epochの開始時に環境マニフェストを記録する。例：`evals/resul
 
 ### 12.9 WikiとOrcaによるモデル選択知識の運用
 
-`wiki/models/current.md`は短いルーティング用のIndexとし、親は必要なタスク群の記述だけ読む。例えば以下の表は初期化直後の形であり、性能の測定結果ではない。
+[現行ガイド](../wiki/models/current.md)は短い索引とし、親は必要なタスク群の記述だけ読む。例えば以下の表は初期化直後の形であり、性能の測定結果ではない。
 
 | 用途 | 現在の推奨 | 検証状態 | 根拠 |
 |---|---|---|---|
@@ -1768,7 +1772,7 @@ Epochの開始時に環境マニフェストを記録する。例：`evals/resul
 | Antigravityの推奨モデル・Effort | 未決定 | 未評価 | Neon / Hydrogenを比較予定 |
 | Fable / Carbon | 使用しない | Hold | ユーザー指定・解禁条件未達 |
 
-各Taskの親は、第4章の範囲と現行Epochを確認して自律的に選択する。Workerの起動結果、失敗・キャンセルを含む総費用、利用枠、実際のモデル・Effort、成果品質を記録する。実際の利用環境で再現した有用な知見はProject Wikiへ追記し、一般化可能な条件と根拠を付けてGlobal Wikiへ反映する。旧Epochへの混入と複数Workerによる同時更新を避ける。
+各Taskの親は、第4章の範囲と現行Epochを確認して自律的に選択する。比較試験ではWorkerの起動結果、失敗・キャンセルを含む総費用、利用枠、実際のモデル・Effort、成果品質を記録する。実際の利用環境で再現した有用な知見はProject Wikiへ追記し、[記録方法](04-WIKI.md#model-lessons)に沿って、一般化・機密除去・承認を経た条件と根拠だけをGlobal Wikiへ反映する。旧Epochへの混入と複数Workerによる同時更新を避ける。
 
 定期ジョブはOrcaのBotsなど既存機能を用いる。人間との常設の連絡はOrca、改善案の比較資料はPlannotator `annotate`、候補ポリシー・設定・Wiki差分は `review` を使う。Plannotator Inboxは使用しない。
 

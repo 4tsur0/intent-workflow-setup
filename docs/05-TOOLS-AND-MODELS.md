@@ -67,14 +67,31 @@ skills install --frozen-lockfile
 
 RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じコマンドの生出力と比較。エラーやテスト証拠を保存する。失敗を見落とさない。Headroomは既に稼働していても、設定の強制変更・OAuthの移譲をしない。Baselineは認められた非圧縮の経路を使い、企業必須のプロキシを解除しない。別試験用proxyの利用は公式規約と管理者承認がある場合のみ。Headroomの永続ルーティング、共有メモリ、モデルrouterを通常構成に導入しない。Google Antigravityは公式runtimeのみ。独立評価を加工済みコンテキストで行わない。
 
+## Codexのコンテキスト管理
+
+2026-12-12、CLI 0.177.1のユーザー設定とこの管理リポジトリでの実効設定を確認した。作業場所や起動元が異なる場合は再確認する。
+
+| 対象 | 実際の構成 |
+|---|---|
+| 会話履歴と圧縮 | Codex標準。コンテキスト窓、[自動圧縮閾値](https://developers.openai.com/codex/config-reference/)、圧縮指示、個別ツール出力上限の独自指定なし。Project指示上限は32 KiB |
+| 入力量 | RTK 1.3.0のPreToolUseフックを登録。対象コマンドの出力整理を補助する。ログは原本を保持し、最初の失敗、終了値、該当箇所を優先する |
+| セッションをまたぐ知識 | ネイティブメモリの生成・参照はOFF。MarkdownのProject / Global Wikiを必要時に読む。キャッシュとWikiは別の仕組み |
+| 追加機能 | 有効Skillは0件、MCPはstagent 1件。外部の会話圧縮サービスや自動モデルルーターは追加していない |
+
+同じ目的ならセッションを継続し、別件は分ける。圧縮前には目的、制約、証拠の位置、未解決点を残す。RTKの登録や[抜粋の予備試験](qualification/codex-baseline.md)だけから、実際のキャッシュ率やRTK単独の効果は判断できない。
+
 ## モデル・Effort
+
+[作業別の選択例と根拠](../wiki/models/current.md)を必要時に参照する。親は選択を随時見直せる。利用可能なモデルと権限・契約の範囲を守り、役割や人数は固定しない。
 
 `config/models.json` は選択候補であり、自動固定Roleや動的routerではない。
 
-- Claude標準: Opus 5.5 Medium。Fableは高難度の意図探索候補。ただし契約内でない場合は除外。
+- Claude標準: Opus 5.5 Medium。FableはHold。解除には本人の承認と契約内利用の確認が必要。
 - Codex標準: [6.3 Astra Medium](qualification/codex-astra.md)。v1.4に従い6.2 Sol Low/Medium/XHighと6.1 Sol XHighを比較候補として維持。AstraはLowからMaxまでを単独試験、UltraとPersistentを別条件で比較する。新しいモデルがすべての用途で優れているとは仮定しない。
-- Antigravity: Gemini 4 Hydrogen/Carbon/Neonを候補として記録。実際のモデル名・effortは公式 `agy models` とselectorから取得する。`Low` が他社の同名設定と同じ推論量という前提は置かない。
+- Antigravity: Gemini 4 Hydrogen / Neonを比較候補とし、CarbonはHold。実際のモデル名・effortは公式 `agy models` とselectorから取得する。`Low` が他社の同名設定と同じ推論量という前提は置かない。
 
 測定するのは同じタスクに対する品質、時間、人間の負担、実際の利用枠、費用の有無。公開ベンチマークは候補選定の参考にするが、コーディングの得点を要件インタビューや独立レビューへ直結させない。本キットでは以前の数値を根拠なく再掲しない。最新のモデル/価格/ベンチマーク情報は公式資料とローカル実験によりWikiへ更新する。API換算額とサブスク利用枠を混同しない。
+
+この端末の確認時点ではClaude CodeはPATH上にあり、Antigravityの `agy` は未検出。別CLIを使う際は起動元での利用可否と課金経路を確かめる。
 
 タスクごとに人間または主担当が利用可能なモデルを選び、実際のモデルID/effortを記録。利用制限時の自動fallback、API購入、別アカウント切替は初期OFF。Macroのlaunch preferenceが無視された場合は未検証扱い。

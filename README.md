@@ -26,7 +26,7 @@ python3 scripts/kit.py init-project --project /absolute/path/to/project --apply
 - 小さな仕事: いずれかのCLIから直接依頼し、結果を確認する。
 - ふわっとした構想: 調査、複数案、試作を先に提案させる。重要な質問はOrcaで行い、文書や試作にはPlannotatorの注釈を使う。
 - 重要な仕様: `intents/` に要求原文・制約・受入条件を残し、人間が承認する。承認した版のGitコミットをタスクに記録する。
-- 並行作業: Macro Harnessでタスク、担当、セッション、worktreeを管理。別の推論オーケストレーターは不要。
+- [担当とEffortの選択](wiki/models/current.md)は親が判断する。単独、並列、Codexの子、Claude CodeやGeminiへの委譲を状況に合わせて選び、実際に役立った条件をProject Wikiへ残す。
 - 完了: 実テスト・証拠を確認し、必要時だけ独立レビュー。知見をProject Wikiへ反映。
 - 改善: 定期ジョブで新情報を収集。候補を一つずつ実験し、効果が確認できた変更のみ人間の承認後に反映する。
 

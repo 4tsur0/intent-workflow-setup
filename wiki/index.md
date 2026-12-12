@@ -8,7 +8,8 @@
 - [運用と信頼度](knowledge-policy.md)
 - [環境設計の根拠](sources/unhobbling-agent-harnesses.md)
 - [候補台帳](../config/candidates.json)
+- [モデル・Effort・委譲の選択と根拠](models/current.md)
 - [モデル候補](../config/models.json)
 - [更新履歴](log.md)
 
-個別ページは確認日・対象バージョン・根拠・観測/仮説の区別を記載する。現在のページは設計時の資料確認であり、統合実験の結果ではない。
+個別ページは確認日・対象バージョン・根拠・観測/仮説の区別を記載する。資料確認・小規模な実測・運用上の仮説を分け、統合試験の範囲は各ページに記載する。

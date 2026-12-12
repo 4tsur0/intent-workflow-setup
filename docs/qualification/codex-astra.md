@@ -4,6 +4,8 @@
 
 **通常はGPT-6.3 Astra Mediumを使う。** 日々のコード修正、調査、実装を一つの設定で始められるよう、コーディングの正確さと完了までの時間を優先した。本人が切り替えを承認し、ユーザー設定と[配布例](../../config/native/codex.config.fragment.toml)を更新済み。Solの既存試験は[以前の測定記録](codex-baseline.md)として残す。
 
+運用時は[仕事に応じた選択例](../../wiki/models/current.md)を参照する。以下は初期選定の根拠で、全タスクの担当を固定するものではない。
+
 ## 第三者による測定
 
 [ModelDialのAstra](https://modeldial.com/en/models/gpt-6.3-astra?axis=overall&config=gpt-6.3-astra~xhigh)・[Sol 6.2](https://modeldial.com/en/models/gpt-6.2-sol?axis=overall&config=gpt-6.2-sol~high)・[Sol 6.1](https://modeldial.com/en/models/gpt-6.1-sol?axis=overall&config=gpt-6.1-sol~xhigh)のコーディング総合点と評価全体の時間を比較した。[Codex Radar](https://codexradar.com/en/?station=codex)は5課題の合計点と実行時間。時間は各評価全体を分単位で丸めた値。課題・評価時点・採点尺度が異なるので、列をまたいだ合算や総合順位づけは行わない。空欄は掲載値を確認できなかった条件。
