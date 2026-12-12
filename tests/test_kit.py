@@ -35,6 +35,38 @@ class BootstrapTest(unittest.TestCase):
         with contextlib.redirect_stdout(out), patch.dict('os.environ',{'OPENAI_API_KEY':'secret-test-123'}): kit.doctor()
         self.assertIn('OPENAI_API_KEY',out.getvalue()); self.assertNotIn('secret-test-123',out.getvalue())
 
+    def test_doctor_observes_versions_from_launcher_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            launchers = {
+                'claude': root/'node_modules/@anthropic-ai/claude-code/cli.js',
+                'codex': root/'.codex/packages/standalone/releases/0.162.1-aarch64-apple-darwin/bin/codex',
+                'agy': root/'mise/installs/agy/1.2.3/bin/agy',
+            }
+            for launcher in launchers.values():
+                launcher.parent.mkdir(parents=True)
+                launcher.touch()
+            manifest = launchers['claude'].with_name('package.json')
+            manifest.write_text(json.dumps({
+                'name': '@anthropic-ai/claude-code', 'version': '2.1.314', 'bin': {'claude': './cli.js'}
+            }))
+            out = io.StringIO()
+            locations = {name: str(path) for name, path in launchers.items()}
+            with contextlib.redirect_stdout(out), patch('kit.shutil.which', side_effect=locations.get):
+                self.assertEqual(kit.doctor(), 0)
+            versions = json.loads(out.getvalue())['harness_versions']
+            self.assertEqual(versions, {
+                'claude': {'version': '2.1.314', 'source': 'npm-manifest', 'status': 'observed'},
+                'codex': {'version': '0.162.1', 'source': 'codex-standalone-layout', 'status': 'observed'},
+                'agy': {'version': '1.2.3', 'source': 'mise-install-layout', 'status': 'observed'},
+            })
+            manifest.write_text(json.dumps({
+                'name': '@anthropic-ai/claude-code', 'version': '2.1.314', 'bin': {'claude': './wrong.js'}
+            }))
+            versions = kit.observe_versions({'claude': locations['claude']})
+            self.assertEqual(versions['claude'], {'version': None, 'source': None, 'status': 'unknown'})
+            self.assertEqual(versions['agy']['status'], 'not_found')
+
 
 def record(arm):
     return dict(schema_version=1,experiment_id='pilot',case_id='a',pair_id='p',arm=arm,changed_axis='micro',base_revision='fixture-v1',input_sha256='a'*64,acceptance_sha256='b'*64,

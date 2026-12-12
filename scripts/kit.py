@@ -7,6 +7,11 @@ import shutil
 import sys
 import tomllib
 
+if __package__:
+    from .harness_versions import observe_versions
+else:
+    from harness_versions import observe_versions
+
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ('mise', 'git', 'python', 'skills', 'claude', 'codex', 'agy', 'plannotator')
 OPTIONAL = ('uv', 'orca', 'paseo', 'rtk', 'headroom')
@@ -29,6 +34,7 @@ def doctor():
     tools = {name: shutil.which(name) for name in REQUIRED + OPTIONAL}
     print(json.dumps({
         'tools': tools,
+        'harness_versions': observe_versions(tools),
         'missing_required_on_this_path': [name for name in REQUIRED if not tools[name]],
         'billing_environment_variable_names_present': [n for n in BILLING_ENV if os.environ.get(n)],
         'route_environment_variable_names_present': [n for n in ROUTE_ENV if os.environ.get(n)],

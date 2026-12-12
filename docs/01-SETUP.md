@@ -27,6 +27,8 @@ mise run test
 
 公式Claude/Codexは既にインストールしているものをまず使う。管理をmiseへ移行する場合、`config/native/mise-agent-clis.toml.example` にv5の固定値の参考がある。最新版として扱わず、公式リリース・`mise ls-remote`・対応OSを調べ、レビュー済みの正確な版で `mise use` または `[tools]` を編集する。npm lifecycleの無条件許可は禁止。Claude公式パッケージの必要なinstall処理は公式資料を確認し、限定的に承認する。公式ネイティブインストーラーのみ対応するツールはその経路を使用し、台帳/実測でバージョンを記録する。GUIアプリを無理にmiseで管理しない。
 
+`mise run doctor` の `harness_versions` は、Claude Code、Codex、Antigravityの版を、PATHで見つかった実行ファイルに対応するパッケージ情報や導入先から読み取る。版が確認できない導入方式は `unknown`、PATHで見つからない場合は `not_found` と表示する。実機採用試験では、公式CLIの版表示と実際の設定で起動、モデル、課金経路を個別に確認する。
+
 `mise exec -- skills --help` でSkills CLIを確認。GUI/Daemonにmise環境が自動継承されないことがあるので、各Agentの実際の実行ファイルを確認（`command -v claude`、PowerShellなら `Get-Command claude`、mise経由なら `mise which`）。Macro Harnessの起動設定で正式バイナリのパスを指定する。ログインは実行ホスト・同じ利用者で実施。
 
 ## 2. 公式3社CLI
