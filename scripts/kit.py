@@ -7,12 +7,12 @@ import shutil
 import sys
 import tomllib
 
-if __package__:
-    from .harness_versions import observe_versions
-else:
-    from harness_versions import observe_versions
-
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from controlplane.harnesses import observe_versions
+
 REQUIRED = ('mise', 'git', 'python', 'skills', 'claude', 'codex', 'agy', 'plannotator')
 OPTIONAL = ('uv', 'orca', 'paseo', 'rtk', 'headroom')
 # Presence only; never print actual key, URL, or token values.

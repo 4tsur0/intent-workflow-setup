@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "products": [
+    {
+      "id": "mise", "role": "project-language-runtimes", "license": "MIT",
+      "decision": "selected", "evidence": "project-scope version observation",
+      "source": "https://mise.jdx.dev/cli/ls.html"
+    },
+    {
+      "id": "paperclip", "version": "v2026.1202.0", "license": "MIT",
+      "revision": "1ffe1fecb0d2dab06987d89069fe502842f75d9b",
+      "role": "technical-queue-assignment-costs", "decision": "conditional",
+      "gate": "P1 and P1b: every launch, descendants, authenticated callbacks, result and cost reconciliation",
+      "source": "https://github.com/paperclipai/paperclip/releases/tag/v2026.1202.0"
+    },
+    {
+      "id": "superharness", "version": "v1.86.7", "license": "Apache-2.0",
+      "role": "alternative-technical-runner", "decision": "unverified",
+      "gate": "single queue, allocation, failure, cost and fixed-model proof",
+      "source": "https://github.com/artificemachine/superharness/tree/v1.86.7"
+    },
+    {
+      "id": "omnigent", "version": "v0.24.0", "license": "Apache-2.0",
+      "role": "alternative-runner-and-technical-web", "decision": "conditional",
+      "gate": "separate session storage, OpenCode surface and Hermes child containment",
+      "source": "https://github.com/omnigent-ai/omnigent/tree/v0.24.0"
+    },
+    {
+      "id": "aionui", "version": "v2.2.2", "license": "Apache-2.0",
+      "revision": "6744099b279b991c17e31c243f0920477bd31cb6",
+      "role": "web", "decision": "rejected-for-personal-chat",
+      "evidence": "Pinned AionCore 0.2.2 retained a hidden synthetic message in its own SQLite database",
+      "technical_ui": "unverified",
+      "source": "https://github.com/iOfficeAI/AionCore/blob/v0.2.2/crates/aionui-conversation/src/service.rs#L3947-L3987"
+    },
+    {
+      "id": "relay", "version": "v0.2.2", "license": "MIT",
+      "role": "alternative-technical-web", "decision": "unverified",
+      "gate": "persistent session transcripts, host PTY and Hermes host model",
+      "source": "https://github.com/elin66alpha/Relay/tree/v0.2.2"
+    },
+    {
+      "id": "hapi", "version": "v0.37.2", "license": "AGPL-3.0-only",
+      "role": "alternative-technical-web", "decision": "unverified",
+      "gate": "Hub owns history and officially lists three of the four requested harnesses",
+      "source": "https://github.com/tiann/hapi/tree/v0.37.2"
+    },
+    {
+      "id": "tailscale-serve", "role": "private-https", "decision": "selected-pending-device-test",
+      "gate": "W2: owner phone, private tailnet and reachable Mac",
+      "source": "https://tailscale.com/docs/features/tailscale-serve"
+    }
+  ]
+}

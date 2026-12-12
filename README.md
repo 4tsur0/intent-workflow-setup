@@ -30,10 +30,25 @@ python3 scripts/kit.py init-project --project /absolute/path/to/project --apply
 - 完了: 実テスト・証拠を確認し、必要時だけ独立レビュー。知見をProject Wikiへ反映。
 - 改善: 定期ジョブで新情報を収集。候補を一つずつ実験し、効果が確認できた変更のみ人間の承認後に反映する。
 
+## ハーネスとプロジェクトの管理
+
+リポジトリ直下で実行する。通常の導入診断と技術管理のCLIは、同じコードで各ハーネスの版を確認する。
+
+| 目的 | コマンド |
+|---|---|
+| 公式3社のCLIと関連ツールを確認 | `python3 scripts/kit.py doctor` |
+| OpenCodeとHermesを含むローカルのハーネスと要求ランタイムを一覧表示 | `python3 -m controlplane inventory` |
+| miseが解決したプロジェクトの版を確認 | `python3 -m controlplane runtimes` |
+| 過去の技術製品の採否と評価条件を確認 | `python3 -m controlplane products` |
+
+新しい候補の採否は `config/candidates.json` に記録する。既存世代・実行記録を扱う場合は、`python3 -m controlplane --state /path/to/catalog catalog status PROJECT` で対象を明示する。既定の保存先は `.state/catalog`。旧世代の操作と本人承認付きジョブは [Control Planeの運用](docs/harness-observation.md) を参照。
+
 ## ドキュメント
 
 | 文書 | 内容 |
 |---|---|
+| [自律的なマルチエージェント運用](docs/autonomous-multi-agent-practices-v1.4.md) | 役割分担、委譲、運用の実践例 |
+| [コンテキスト管理](docs/phase2-context-optimization-oss-guide.md) | トークン使用量とOSSの評価 |
 | [00-ARCHITECTURE](docs/00-ARCHITECTURE.md) | 4層+2、境界、設計判断、v5からの移行 |
 | [01-SETUP](docs/01-SETUP.md) | OS別導入、サブスク認証、mise、設定適用 |
 | [02-MACRO](docs/02-MACRO.md) | Orca/Paseo/AionUi/Omnigentの採用試験・運用 |

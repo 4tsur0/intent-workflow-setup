@@ -27,3 +27,11 @@ raw/private/
 wiki/.evolution/
 wiki/graph/*.sqlite*
 wiki/*.sqlite*
+# Private control plane state
+ButlerRuntime/
+ButlerPrivateState/
+ButlerSecrets/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
