@@ -63,7 +63,7 @@ skills install --frozen-lockfile
 
 ## MCP・Tools
 
-初期の追加MCPはPlannotator Inboxのみ。現行の安全管理下の必須MCPは維持。Context7/公式Docs/Playwright/Serena等はネイティブ機能で不足を確認してから試験。接続先、認証の扱い、送信データ、書込操作、依存、版、ライセンスをレビュー。stdio MCPはレビュー済みの固定パッケージを使用し、未確認の `npx ...@latest` を実行時に毎回起動しない。管理先はCLIの公式MCP設定。追加後に一覧・到達性・実ツール権限を確認。接続成功だけをツール実行成功にしない。
+初期構成でMCPは追加しない。現行の安全管理下の必須MCPは維持。Context7/公式Docs/Playwright/Serena等はネイティブ機能で不足を確認してから試験。接続先、認証の扱い、送信データ、書込操作、依存、版、ライセンスをレビュー。stdio MCPはレビュー済みの固定パッケージを使用し、未確認の `npx ...@latest` を実行時に毎回起動しない。管理先はCLIの公式MCP設定。追加後に一覧・到達性・実ツール権限を確認。接続成功だけをツール実行成功にしない。
 
 RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じコマンドの生出力と比較。エラーやテスト証拠を保存する。失敗を見落とさない。Headroomは既に稼働していても、設定の強制変更・OAuthの移譲をしない。Baselineは認められた非圧縮の経路を使い、企業必須のプロキシを解除しない。別試験用proxyの利用は公式規約と管理者承認がある場合のみ。Headroomの永続ルーティング、共有メモリ、モデルrouterを通常構成に導入しない。Google Antigravityは公式runtimeのみ。独立評価を加工済みコンテキストで行わない。
 
@@ -72,7 +72,7 @@ RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じ
 `config/models.json` は選択候補であり、自動固定Roleや動的routerではない。
 
 - Claude標準: Opus 5.5 Medium。Fableは高難度の意図探索候補。ただし契約内でない場合は除外。
-- Codex標準: 6.2 Sol Medium。6.2 Sol Low/Medium/XHighと6.1 Sol Low/Medium/XHighを比較候補として維持。Astra High/XHighは反証・高度設計などに試す。新しいモデルがすべての用途で優れているとは仮定しない。
+- Codex標準: 6.2 Sol Medium。v1.4に従い6.2 Sol Low/Medium/XHighと6.1 Sol XHighを比較候補として維持。Astra High/XHighは反証・高度設計などに試す。新しいモデルがすべての用途で優れているとは仮定しない。
 - Antigravity: Gemini 4 Hydrogen/Carbon/Neonを候補として記録。実際のモデル名・effortは公式 `agy models` とselectorから取得する。`Low` が他社の同名設定と同じ推論量という前提は置かない。
 
 測定するのは同じタスクに対する品質、時間、人間の負担、実際の利用枠、費用の有無。公開ベンチマークは候補選定の参考にするが、コーディングの得点を要件インタビューや独立レビューへ直結させない。本キットでは以前の数値を根拠なく再掲しない。最新のモデル/価格/ベンチマーク情報は公式資料とローカル実験によりWikiへ更新する。API換算額とサブスク利用枠を混同しない。

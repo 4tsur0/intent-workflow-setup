@@ -2,3 +2,14 @@
 # Do not replace provider, sandbox, approval policy, hooks or managed config.
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 4
+
+[features]
+memories = false
+
+[memories]
+generate_memories = false
+use_memories = false

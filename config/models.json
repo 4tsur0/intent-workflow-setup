@@ -49,16 +49,16 @@
       "harness": "codex",
       "model": "gpt-6.1-sol",
       "effort": "low",
-      "purpose": "旧モデル比較",
-      "status": "candidate"
+      "purpose": "v1.4対象外。旧記録の参照のみ",
+      "status": "historical"
     },
     {
       "id": "codex-6.1sol-medium",
       "harness": "codex",
       "model": "gpt-6.1-sol",
       "effort": "medium",
-      "purpose": "旧モデル比較",
-      "status": "candidate"
+      "purpose": "v1.4対象外。旧記録の参照のみ",
+      "status": "historical"
     },
     {
       "id": "codex-6.1sol-xhigh",

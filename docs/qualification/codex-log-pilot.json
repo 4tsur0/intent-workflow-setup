@@ -1,0 +1,110 @@
+[
+  {
+    "pair": 1,
+    "arm": "all",
+    "seconds": 4.89,
+    "source_hash": "cf341e9cdbb73dd4f79d954aae694f61409fe5465ce30bb437a5d88e10007e1b",
+    "payload_bytes": 8759,
+    "passed": true,
+    "usage": {
+      "input_tokens": 19509,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "items": [
+      "agent_message"
+    ]
+  },
+  {
+    "pair": 1,
+    "arm": "excerpt",
+    "seconds": 5.57,
+    "source_hash": "cf341e9cdbb73dd4f79d954aae694f61409fe5465ce30bb437a5d88e10007e1b",
+    "payload_bytes": 84,
+    "passed": true,
+    "usage": {
+      "input_tokens": 16011,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "items": [
+      "agent_message"
+    ]
+  },
+  {
+    "pair": 2,
+    "arm": "excerpt",
+    "seconds": 3.7,
+    "source_hash": "99964e638f5ed27ba5c60783a5fc205e6f2122f753dd400eee0ebfb09526b3c3",
+    "payload_bytes": 84,
+    "passed": true,
+    "usage": {
+      "input_tokens": 16011,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "items": [
+      "agent_message"
+    ]
+  },
+  {
+    "pair": 2,
+    "arm": "all",
+    "seconds": 5.55,
+    "source_hash": "99964e638f5ed27ba5c60783a5fc205e6f2122f753dd400eee0ebfb09526b3c3",
+    "payload_bytes": 8759,
+    "passed": true,
+    "usage": {
+      "input_tokens": 19509,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "items": [
+      "agent_message"
+    ]
+  },
+  {
+    "pair": 3,
+    "arm": "all",
+    "seconds": 4.2,
+    "source_hash": "3fef49f6355f0cbfc235124c1cc003935ccc33c898529c065f360f4e1d981822",
+    "payload_bytes": 8759,
+    "passed": true,
+    "usage": {
+      "input_tokens": 19509,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "items": [
+      "agent_message"
+    ]
+  },
+  {
+    "pair": 3,
+    "arm": "excerpt",
+    "seconds": 4.33,
+    "source_hash": "3fef49f6355f0cbfc235124c1cc003935ccc33c898529c065f360f4e1d981822",
+    "payload_bytes": 84,
+    "passed": true,
+    "usage": {
+      "input_tokens": 16011,
+      "cached_input_tokens": 14976,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0
+    },
+    "items": [
+      "agent_message"
+    ]
+  }
+]

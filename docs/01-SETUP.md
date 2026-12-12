@@ -62,6 +62,8 @@ agy models
 
 ### Codex
 
+[初期設定と測定記録](qualification/codex-baseline.md)を参照。v1.4の第6章を優先し、[設定例](../config/native/codex.config.fragment.toml)は重複キーを避けてマージする。
+
 - ChatGPTログインとAPIキーの課金経路は異なる。`codex login` のブラウザ認証を選ぶ。APIキー、独自provider、API base URLの設定を誤って使用していないか確認。
 - `codex -m gpt-6.2-sol -c 'model_reasoning_effort="medium"'` は提供されている場合の例。UIやCLI実効設定でモデル/effortを確認。旧モデルを試す場合も同様。
 - 追加購入・自動追加クレジットを利用しない。枠を超えたらそのジョブはBlocked。プランの利用枠/購入履歴を見て試験前後を記録する。
@@ -78,8 +80,8 @@ agy models
 
 ## 4. Plannotator、Macro Harness、Wiki
 
-- Plannotator導入・3社接続: [03-HUMAN-AND-MICRO](03-HUMAN-AND-MICRO.md)
-- Orca/Paseo比較と導入: [02-MACRO](02-MACRO.md)
+- Plannotatorの単体利用: [03-HUMAN-AND-MICRO](03-HUMAN-AND-MICRO.md)
+- Orcaの導入と代替候補: [02-MACRO](02-MACRO.md)
 - Global/Project Wikiの初期化: [04-WIKI](04-WIKI.md)
 
 グローバル設定には `config/global/instructions.md` と `config/native/` の必要な項目だけを手動マージ。認証・権限・フックの全設定を置換しない。実行環境ごとにGitの外に実パスを保持する。新規プロジェクト用スクリプトは既存ファイルを変更しない。既存の `.agent-env/.gitignore` がある場合は `local.json` と `runs/` が除外されていることをコミット前に確認。

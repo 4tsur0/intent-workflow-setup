@@ -27,4 +27,4 @@ python3 scripts/releases.py
 python3 scripts/kit.py doctor
 ```
 
-この配布物はサブスク課金や権限を強制するハーネスではない。設定例はマージ用、台帳とジョブは宣言・手動登録用。実際の採用可否は [08-ACCEPTANCE](08-ACCEPTANCE.md) で判定する。全ての候補ツール・ジョブを初期OFFにしている。既存V5、PC、クラウドアカウント、GitHubリポジトリは変更していない。
+この配布物はサブスク課金や権限を強制するハーネスではない。設定例はマージ用、台帳とジョブは宣言・手動登録用。実際の採用可否は [08-ACCEPTANCE](08-ACCEPTANCE.md) で判定する。配布時点では全候補・ジョブをOFFにした。2026-12-12にOrcaを採用した。[Codexの初期試験](qualification/codex-baseline.md)は別記。既存V5、PC、クラウドアカウント、GitHubリポジトリは変更していない。

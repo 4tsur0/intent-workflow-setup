@@ -1,8 +1,8 @@
 # 03 | Human Direction / Micro Harness
 
-## Plannotator Inboxを共通窓口にする
+## Orcaで対話し、Plannotatorで必要な内容だけ確認する
 
-公式: [Plannotator](https://github.com/backnotprop/plannotator) / [対応agent](https://plannotator.ai/inbox/agents/)。ローカルのInboxを使い、外部relay/共有は初期OFF。リモートホストから使う場合は組織が許可した接続を使用。レビュー対象の機密を外部へ公開しない。
+v1.4の第9章に従い、進捗と質問はOrcaに集約する。[Plannotator](https://github.com/backnotprop/plannotator)は最小版を使う。Inboxや追加MCP、常駐Hook、共有リレーは有効にしない。
 
 ### インストール
 
@@ -17,41 +17,16 @@ plannotator --help
 
 Windows: 公式 `https://plannotator.ai/install.ps1` の内容を取得して確認し、許可された手順で実行。`--minimal` 相当の対応はその版で確認する。フルインストーラーは複数agentのHooks/Skills/configを変更するので、利用する場合は既存設定の保護と差分確認が必要。`plannotator inbox` も発見したエージェントを接続する場合がある。最初は管理下のテストホストで実行し、設定差分を確認。
 
-### Claude Code
+### Claude Code・Codex・Antigravityの共通手順
 
-公式[Claude Code接続](https://plannotator.ai/inbox/agents/claude-code/)。公式pluginを登録：
-
-```text
-/plugin marketplace add backnotprop/plannotator
-/plugin install plannotator@plannotator
-/reload-plugins
-```
-
-CLIから `claude plugin list`。既存の版の最低要件を確認。Inboxを開き、Claudeを再起動して `plannotator_inbox` の接続を確認。既存hooksや承認設定と競合する場合はその設定を有効化しない。
-
-### Codex
-
-[公式Codex接続](https://plannotator.ai/inbox/agents/codex/)。最小構成はMCP：
+端末と対象のworktreeを確認してから実行する。長い仕様や試作の選択には注釈を、実装や設定の重要な差分にはレビューを使う。
 
 ```sh
-codex mcp add plannotator-inbox -- plannotator inbox mcp
-codex mcp list
+plannotator annotate /absolute/path/to/draft.md --json
+plannotator review --no-git-remote-check --json
 ```
 
-GUI/DaemonからPATHが違う場合は公式バイナリの絶対パス。Hookによる計画レビューは任意。公式手順に従い `hooks.json` の既存のStop hookを消さないようマージし、信頼・組織ポリシーを確認する。Codex 0.149以降の対応版ではInbox返信を次ターンに届ける機能がある。one-shot `codex exec` は終了してしまうため別途再開が必要。Windowsの計画レビューHook/Inboxからの起動には公式記載の制約がある（MCPでの質問・手動再開を検証）。
-
-### Antigravity
-
-[公式Antigravity接続](https://plannotator.ai/inbox/agents/antigravity/)。`~/.gemini/config/mcp_config.json` の `mcpServers` へ `config/native/antigravity.mcp.fragment.json` のエントリだけをマージ。App/IDE/CLIを再起動。`plannotator inbox` に接続が表示されることと、質問への応答が対象セッションに戻ることを確認。MCP経由のためCodex/Claude固有Hookと同じではない。
-
-### 使い方
-
-```sh
-plannotator inbox
-plannotator annotate /absolute/path/to/draft.md
-```
-
-各エージェントへ「この構想について、重要な選択肢をInboxで質問して。回答によって結果が変わるものだけに絞って」と依頼。受信・返信・再開を確認。計画だけで判断できない場合は試作HTMLを作らせて注釈。コード差分のレビューは公式UI/機能を使う。返信を承認と混同しない。承認済み意図の変更、実装開始、マージ/公開などの権限は別途確認。Inboxが停止したら該当セッションで手動確認し、二重起動しない。
+対象の版、判断と残課題だけをOrcaの元のタスクに戻す。終了、画面を閉じたこと、応答なしを承認と扱わない。承認が必要な操作は本人の判断を確認する。応答が途切れたら元のセッションで状況を確認し、同じ作業を二重起動しない。
 
 ## 要件探索：質問よりも提案・試作・意思決定
 
@@ -75,7 +50,7 @@ plannotator annotate /absolute/path/to/draft.md
 
 ## 3社の連携
 
-原則Macroのtask/workerで委譲し、各CLIを独立に起動する。Claudeから直接Codexを使う場合には [OpenAI公式codex-plugin-cc](https://github.com/openai/codex-plugin-cc) を任意導入できる。
+小さな作業は主担当が続ける。独立した部分作業は必要に応じてネイティブの子エージェントへ、別セッションや異種CLIへの引き継ぎはOrcaへ渡す。Claudeから直接Codexを使う場合には [OpenAI公式codex-plugin-cc](https://github.com/openai/codex-plugin-cc) を任意導入できる。
 
 ```text
 /plugin marketplace add openai/codex-plugin-cc

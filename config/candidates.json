@@ -176,9 +176,9 @@
       "skill": null,
       "measure": "3社認証・Worker・復元・キュー・Bots",
       "requires": [],
-      "status": "candidate",
-      "revision": null,
-      "enabled": false
+      "status": "adopted",
+      "revision": "1.4.308",
+      "enabled": true
     },
     {
       "id": "paseo",
