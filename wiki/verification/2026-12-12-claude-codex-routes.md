@@ -50,6 +50,19 @@ applies_to: Claude Code 2.1.345 / Codex CLI 0.177.1 / codex-plugin-cc v1.0.6 (db
 
 設定: `syncClaudeAiSkills:false`、`syncClaudeAiPlugins:false`、`codex@openai-codex:false`、`cc-plugin-plugin-authoring@builtin:false`（既存の `ENABLE_CLAUDEAI_MCP_SERVERS=false`、`autoMemoryEnabled:false` に追加）。`--settings '{"enabledPlugins":{"codex@openai-codex":true}}'` を付けたときだけ、`codex:*` のSkill 6個とサブエージェント `codex:codex-rescue` が出ることを確認した。
 
+## 6. Claudeから見たCodexへの委譲経路の比較（観測）
+
+同じ課題（`main` のdocs・wiki・configを全部読み、矛盾・重複・古い参照を15行以内で報告。書き込み無し）を、`gpt-6.3-astra` Mediumで3経路に渡した。
+
+| 経路 | 結果 | 時間 | Claudeが受け取った量 |
+|---|---|---|---|
+| Orcaのworker（`worker-start --agent codex --model gpt-6.3-astra --effort medium --spec-file`） | 成功、14件 | 約96秒（非同期。`worker_done` で通知） | 約0.8KBの要約 |
+| `codex exec --ephemeral --sandbox read-only -o` | 成功、14件（Orcaと大部分が同じ指摘） | 79秒（同期）、Codex側で41,898トークン | 約2.1KB |
+| codex-plugin-cc `task --fresh`（本体スクリプトを直接） | 失敗、0件 | 17秒 | 約0.9KB |
+
+- プラグインが失敗した原因: 読むだけのサンドボックスで、git（rtk経由）の一時キャッシュへの書き込みがmacOSに拒否され、Codexが拒否時に止まる方針どおり停止した。`codex exec` は同じサンドボックスでgitを呼ばずに完了した。
+- 判断: 既定はOrcaのworker、短い照会は `codex exec`、プラグインは対話中のレビューだけ（[03の分担](../../docs/03-HUMAN-AND-MICRO.md#予算に応じた分担2026-12-12時点の設定)）。
+
 ## 次に確認すること
 
 - purgeの後、新しい対話セッションで `/codex:review` を1回試す。

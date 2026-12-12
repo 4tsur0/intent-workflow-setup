@@ -69,6 +69,16 @@ claude plugin disable codex@openai-codex   # 既定OFF
 
 2026-12-12にcommit `db52e28`（v1.0.6）で確認した内容: Apache-2.0、実行時の依存パッケージなし、ローカルの `codex` とChatGPTログインをそのまま使う。レビューは `read-only`、`rescue` は `--write` を付けたときだけ `workspace-write`。どちらも `approvalPolicy: never` で人間に承認を求めず、Codexのサンドボックスの範囲内で動く。Stopフックのreview gateは初期OFFのまま有効にしない（利用枠を早く消費するため）。`/codex:setup` は `ready: true`、`/codex:review` は合成リポジトリの不具合（P1）を25秒で検出した。`task --model gpt-6.2-sol --effort low` の指定は、Codexのセッション記録に反映された。Pluginが新しくCodexをインストールしようとしたら、既存の管理下CLIを先に確認する。Macroとpluginで同じJobを二重管理しない。
 
+### 予算に応じた分担（2026-12-12時点の設定）
+
+現在はCodexの利用枠の方が大きいので、Claudeは計画、指示書、検証、統合を担い、トークンを多く使う作業（広い範囲の読解、レビュー、ログやテストの分析、実装）はCodexに任せる。利用枠や価格が変わったら見直す（`config/policy.json` の `budget_routing`、各ハーネスのグローバル指示の「Budget routing」）。
+
+| 経路 | 使う場面 | 2026-12-12の比較（同じ読むだけのレビュー、gpt-6.3-astra Medium） |
+|---|---|---|
+| Orcaのworker（既定） | 複数手順、書き込み、並行作業、長い作業 | 成功、約96秒。Claudeが受け取るのは `worker_done` の要約（約0.8KB）だけで、待ち時間に別の作業ができる。続きは同じworkerへ `send` |
+| `codex exec` | 短い読むだけの照会 | 成功、79秒、Codex側で約4.2万トークン。`-o` の最終回答だけ（約2.1KB）を読む。Claudeのターンはその間待つ |
+| codex-plugin-cc | 対話中に `/codex:review` を使いたいとき（既定OFF） | 失敗。読むだけのサンドボックスでgitの一時キャッシュへの書き込みが拒否され、17秒で停止。`/codex:rescue` は転送役のClaudeサブエージェントの分だけClaudeの消費も増える |
+
 ### 文脈を渡す委譲と独立レビュー
 
 - 文脈を渡す委譲: 目的、制約、証拠の場所をspecやプロンプトに明示して渡す。続きを頼むなら同じworkerへ `send`、`/codex:rescue --resume`、`codex exec resume`。Claudeのセッションの文脈をそのまま渡すときは `/codex:transfer`。

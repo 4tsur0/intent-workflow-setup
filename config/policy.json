@@ -25,5 +25,14 @@
     "native_auto_memory": false
   },
   "note": "Design declaration; not enforced by provider or launcher. Keep existing security controls. Validate each account/route in native UI.",
-  "knowledge_base": "global-and-project-llm-wiki"
+  "knowledge_base": "global-and-project-llm-wiki",
+  "budget_routing": {
+    "coordinator": "claude-code",
+    "heavy_work": "codex",
+    "default_route": "orca-worker",
+    "short_readonly_route": "codex-exec",
+    "plugin": "on-demand-review-only",
+    "revisit": "when subscription quotas or prices change",
+    "decided_at": "2026-12-12"
+  }
 }
