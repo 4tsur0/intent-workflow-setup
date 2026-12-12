@@ -10,7 +10,7 @@ Claude Code、Codex、Google Antigravity の公式ハーネスを生かす。人
 1. `docs/01-SETUP.md` に沿って、既存の3社CLI・mise・Plannotatorを確認する。各公式CLIで自分のサブスクへログインし、追加課金を無効にする。Fableなど別クレジット対象のモデルは自動実行しない。
 2. このリポジトリを任意の場所へ配置（例: `~/src/agent-environment`）。設定を読んだ後に `mise trust`、`mise lock`、`mise install --locked`。既存のCLI認証や設定を自動変更しない。
 3. `mise run check` と `mise run doctor`。Python 3.11+があれば mise 未導入でも `python3 scripts/kit.py check` を実行できる。
-4. 採用済みの[Orca](docs/02-MACRO.md)でセッションを管理する。Plannotatorは必要時に `annotate` と `review` を使う。[Codexの初期設定と実測](docs/qualification/codex-baseline.md)を参照。
+4. 採用済みの[Orca](docs/02-MACRO.md)でセッションを管理する。Plannotatorは必要時に `annotate` と `review` を使う。[Codexの既定モデルと比較結果](docs/qualification/codex-astra.md)を参照。
 5. `config/global/instructions.md` を各公式CLIのユーザー指示ファイルへ**手動マージ**し、このリポジトリの実パスを記録する。Global Wikiはこのrepoの `wiki/`、Project Wikiは各repoの `wiki/`。
 6. 新しいプロジェクトに、必要なら以下の非上書きテンプレートを配布する。
 

@@ -65,3 +65,19 @@ Worker間連絡はOrcaの提供するtask/dispatch/messageを使う。短い独�
 ## 共通の運用
 
 作業タスクには `templates/handoff.md` の最低限を含め、承認済みIntentのパスとリビジョン、成果物の保存先を明記する。必要な情報だけ渡し、別Workerへ全会話を転送しない。完了は結果とテスト証拠で判定する。タスク履歴の移行は、終了/停止→成果物・Intent・証拠の整理→新しいMacroへ登録。セッションDBや認証情報を他製品へコピーしない。代替候補への変更は比較結果と本人の承認に基づく。
+
+## Orca Mobileを同じLANから使う
+
+この端末では、通常のデスクトップが起動していないときに公式のヘッドレスサーバーを使う。PC側のプライベートIPv4だけで待ち受け、公開接続とRelay、デスクトップ操作の付与は使わない。ペアリングしたスマホは端末を操作できるため、信頼できるLANと本人の端末に限る。
+
+1. `orca status --json` で稼働中か確認する。稼働中なら二重起動しない。
+2. 停止中のMacで起動する場合は、下記の `LAN_IP` を現在のプライベートIPv4に置き換える。専用のtmuxセッションで実行する。
+3. 別のターミナルで `orca pair --mobile --address LAN_IP` を実行する。同じLANのスマホでOrca Mobileの **Pair** を開き、表示されたQRを読み取る。QRやリンクは共有・コミットしない。
+4. `orca pair devices` で登録を確認する。端末を紛失した場合は `orca pair revoke <id>` で解除する。
+
+```sh
+ORCA_SERVE_RUNTIME=orcad tmux -L orca-mobile-lan -f /dev/null new-session -d -s orca-mobile \
+  'exec orca serve --bind LAN_IP --port 6768 --refuse-public --no-pairing'
+```
+
+停止は `tmux -L orca-mobile-lan send-keys -t orca-mobile C-c`。Macの再起動時に自動で立ち上がる設定はしていない。IP変更時は待受先を確認し、新しいアドレスで起動する。[公式のモバイル手順](https://orca.dev/docs/mobile)・[サーバーの設定](https://orca.dev/docs/remote-servers)

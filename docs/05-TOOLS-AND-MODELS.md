@@ -72,7 +72,7 @@ RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じ
 `config/models.json` は選択候補であり、自動固定Roleや動的routerではない。
 
 - Claude標準: Opus 5.5 Medium。Fableは高難度の意図探索候補。ただし契約内でない場合は除外。
-- Codex標準: 6.2 Sol Medium。v1.4に従い6.2 Sol Low/Medium/XHighと6.1 Sol XHighを比較候補として維持。Astra High/XHighは反証・高度設計などに試す。新しいモデルがすべての用途で優れているとは仮定しない。
+- Codex標準: [6.3 Astra Medium](qualification/codex-astra.md)。v1.4に従い6.2 Sol Low/Medium/XHighと6.1 Sol XHighを比較候補として維持。AstraはLowからMaxまでを単独試験、UltraとPersistentを別条件で比較する。新しいモデルがすべての用途で優れているとは仮定しない。
 - Antigravity: Gemini 4 Hydrogen/Carbon/Neonを候補として記録。実際のモデル名・effortは公式 `agy models` とselectorから取得する。`Low` が他社の同名設定と同じ推論量という前提は置かない。
 
 測定するのは同じタスクに対する品質、時間、人間の負担、実際の利用枠、費用の有無。公開ベンチマークは候補選定の参考にするが、コーディングの得点を要件インタビューや独立レビューへ直結させない。本キットでは以前の数値を根拠なく再掲しない。最新のモデル/価格/ベンチマーク情報は公式資料とローカル実験によりWikiへ更新する。API換算額とサブスク利用枠を混同しない。

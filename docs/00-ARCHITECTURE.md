@@ -33,7 +33,7 @@ flowchart TB
 | L3 Micro | 推論・問題解決 | 3社の公式ランタイム | Skill・指示・ネイティブ機能 |
 | L4 Knowledge | 知識の蓄積 | Markdown + LLM Wiki候補 | 検索・更新・グラフ・索引 |
 | +1 Tools | 実際の能力 | ネイティブCLI + 必要時のレビュー | MCP、LSP、ブラウザ、圧縮 |
-| +2 Model | 賢さ・資源 | Claude Opus 5.5 Medium、Codex 6.2 Sol Medium（希望値） | 提供されるモデル、Effort、利用枠 |
+| +2 Model | 賢さ・資源 | Claude Opus 5.5 Medium、Codex 6.3 Astra Medium | 提供されるモデル、Effort、利用枠 |
 
 6対象の実際のバージョンは実験記録に残す。Gitの設定台帳は決定の記録であり、Macro Harnessのネイティブ設定スキーマではない。認証、権限、課金、スケジューラーは各公式UI/CLIで設定し、結果を確認してから台帳へ反映する。
 

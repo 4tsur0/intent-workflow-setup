@@ -21,6 +21,62 @@
       "note": "May require extra usage credits; select exact included model/effort in native UI. No noninteractive calls before verification."
     },
     {
+      "id": "codex-6.3astra-low",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "purpose": "簡潔な質問・限定調査",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.3astra-medium",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "purpose": "通常の実装・調査・レビュー",
+      "status": "proposed-default"
+    },
+    {
+      "id": "codex-6.3astra-high",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "purpose": "複雑な依存関係の調査",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.3astra-xhigh",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "purpose": "難しい実装・回帰の比較",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.3astra-max",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "max",
+      "purpose": "最難関の単独課題",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.3astra-ultra",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "ultra",
+      "purpose": "自動委譲あり。単独試験から分離",
+      "status": "candidate"
+    },
+    {
+      "id": "codex-6.3astra-persistent",
+      "harness": "codex",
+      "model": "gpt-6.3-astra",
+      "effort": "persistent",
+      "purpose": "長時間作業。終了条件と利用枠を個別確認",
+      "status": "candidate"
+    },
+    {
       "id": "codex-6.2sol-low",
       "harness": "codex",
       "model": "gpt-6.2-sol",
@@ -33,8 +89,8 @@
       "harness": "codex",
       "model": "gpt-6.2-sol",
       "effort": "medium",
-      "purpose": "通常実装",
-      "status": "proposed-default"
+      "purpose": "通常実装の比較対照。利用枠の効率を確認",
+      "status": "candidate"
     },
     {
       "id": "codex-6.2sol-xhigh",
@@ -66,22 +122,6 @@
       "model": "gpt-6.1-sol",
       "effort": "xhigh",
       "purpose": "品質・保守性比較",
-      "status": "candidate"
-    },
-    {
-      "id": "codex-6.2astra-high",
-      "harness": "codex",
-      "model": "gpt-6.2-astra",
-      "effort": "high",
-      "purpose": "難しい分析・設計",
-      "status": "candidate"
-    },
-    {
-      "id": "codex-6.2astra-xhigh",
-      "harness": "codex",
-      "model": "gpt-6.2-astra",
-      "effort": "xhigh",
-      "purpose": "重要な反証",
       "status": "candidate"
     },
     {

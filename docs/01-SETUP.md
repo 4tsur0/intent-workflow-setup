@@ -36,7 +36,7 @@ mise run test
 | ハーネス | 公式導入 | 認証確認 | 初期モデル |
 |---|---|---|---|
 | Claude Code | [公式セットアップ](https://code.claude.com/docs/en/setup) | `claude auth status`、`claude auth login` | Opus 5.5 Medium |
-| Codex | [公式repo](https://github.com/openai/codex) | `codex login`（ChatGPTを選択）/ `codex login status`（対応版） | 6.2 Sol Medium |
+| Codex | [公式repo](https://github.com/openai/codex) | `codex login`（ChatGPTを選択）/ `codex login status`（対応版） | 6.3 Astra Medium |
 | Antigravity CLI | [公式Getting Started](https://antigravity.google/docs/getting-started/?tab=cli) | `agy`の公式サインイン、`agy models` | 実際に契約内で提供されるGeminiを選択 |
 
 macOS/Linux/WSLでは各公式インストーラーのURL・内容・配布元を人間が確認してから実行。Windowsでは公式Windowsインストーラーを利用。Antigravityの公式CLI installerは `https://antigravity.google/cli/install.sh` または `install.ps1`。未検証のダウンロードスクリプトをパイプで直接実行しない。`--version` で実バージョンを記録。初回は検証用ディレクトリで起動し、ワークスペース信頼は人間が判断する。
@@ -62,10 +62,10 @@ agy models
 
 ### Codex
 
-[初期設定と測定記録](qualification/codex-baseline.md)を参照。v1.4の第6章を優先し、[設定例](../config/native/codex.config.fragment.toml)は重複キーを避けてマージする。
+[初期設定と測定記録](qualification/codex-baseline.md)を参照。現行の[モデル比較](qualification/codex-astra.md)とv1.4第6章を確認し、[設定例](../config/native/codex.config.fragment.toml)は重複キーを避けてマージする。
 
 - ChatGPTログインとAPIキーの課金経路は異なる。`codex login` のブラウザ認証を選ぶ。APIキー、独自provider、API base URLの設定を誤って使用していないか確認。
-- `codex -m gpt-6.2-sol -c 'model_reasoning_effort="medium"'` は提供されている場合の例。UIやCLI実効設定でモデル/effortを確認。旧モデルを試す場合も同様。
+- `codex -m gpt-6.3-astra -c 'model_reasoning_effort="medium"'` は提供されている場合の例。UIやCLI実効設定でモデル/effortを確認。旧モデルを試す場合も同様。
 - 追加購入・自動追加クレジットを利用しない。枠を超えたらそのジョブはBlocked。プランの利用枠/購入履歴を見て試験前後を記録する。
 
 ### Antigravity

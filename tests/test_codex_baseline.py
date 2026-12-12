@@ -30,10 +30,15 @@ class CodexBaselineTest(unittest.TestCase):
         self.assertFalse(fragment['features']['memories'])
         self.assertFalse(fragment['memories']['generate_memories'])
         self.assertFalse(fragment['memories']['use_memories'])
-        for p in profiles:
-            if p['status'] == 'historical':
-                continue
-            if p['model'] == 'gpt-6.1-sol':
-                self.assertEqual(p['effort'], 'xhigh')
-            if p['model'] == 'gpt-6.2-sol':
-                self.assertIn(p['effort'], ('low', 'medium', 'xhigh'))
+        self.assertEqual(defaults, [('gpt-6.3-astra', 'medium')])
+        self.assertEqual({p['model'] for p in profiles if 'astra' in p['model']},
+                         {'gpt-6.3-astra'})
+        expected = {
+            'gpt-6.3-astra': {'low', 'medium', 'high', 'xhigh', 'max', 'ultra', 'persistent'},
+            'gpt-6.2-sol': {'low', 'medium', 'xhigh'},
+            'gpt-6.1-sol': {'xhigh'},
+        }
+        for model, efforts in expected.items():
+            active = [p['effort'] for p in profiles
+                      if p['model'] == model and p['status'] != 'historical']
+            self.assertCountEqual(active, efforts)

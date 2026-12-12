@@ -4,11 +4,13 @@
 **Self-Evolving Agent Environment — 4層＋2構成への追加設計**  
 版：1.4 / 調査・改訂基準日：2026-12-10 / 日本語
 
+2026-12-12に[Codexのモデル方針](qualification/codex-astra.md)を更新。通常はGPT-6.3 Astra Mediumを使用する。旧試験の順位は引き継がない。
+
 **v1.4の統合方針**：v1.3を正本とし、添付『個人向けAIサブスクリプション3社の最適運用ガイド』（以下「最適運用ガイド」）を各章へ統合した。単一Agentの最適化、セッションとキャッシュ、直接配分、検証ベースのCascade、Advisor、選択的Critique/Fusion、サブスク機会費用、統計的な評価を強化する。積極的な自律委譲は撤回しない。**直接実行・単独継続・並列分担・異種委譲・昇格・独立評価を、目的に応じて自律的に選択する**。単独最適化を優先するのは環境改善・評価の順序であって、全タスクに強制する実行順序ではない。Orca、Plannotator annotate/review（Inboxなし）、Global/Project Wiki、公式CLI・Subscription-only、ユーザー指定のモデル/Effort、Evaluation Epochは維持する。
 
 **本書の使い方**：導入時は第2・4・8・10・13章。日常の戦略選択は第3章、効率化と測定は第4章、ハーネス別設定は第5〜7章、改善と再評価は第12章。全章を毎回Agentへ投入する必要はない。第10.1節だけを薄い入口として使い、他の節は索引で必要時に参照する。
 
-**v1.3から継承する現行モデル方針**：GPT-6.1 Sol XHighだけを例外として世代固定し、それ以外は承認済みモデル系列ごとの最新公式リリースを追跡する。2026-12-10の現行候補はOpus 5.5、Sonnet 5.5、Fable 5.2、GPT-6.2 Astra / Sol、GPT-6.1 Terra、GPT-6 Luna、Gemini 4 Neon / Hydrogen / Carbon。Sonnet 5と旧Fableは実行候補から除外。Fable・CarbonのHoldおよび従来のEffort制約、追加課金禁止を維持する。新世代は公式資料・契約・実効モデルIDを確認して候補台帳を更新し、全環境の評価Epochを初期化する。現行EpochではモデルIDを明示し、旧世代の実測を新世代の順位へ継承しない。新世代を見つけただけでは無断起動・本番設定変更・課金を行わない。詳細は第4・12章。
+**v1.3から継承する現行モデル方針**：GPT-6.1 Sol XHighだけを例外として世代固定し、それ以外は承認済みモデル系列ごとの最新公式リリースを追跡する。2026-12-12の現行候補はOpus 5.5、Sonnet 5.5、Fable 5.2、GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna、Gemini 4 Neon / Hydrogen / Carbon。Sonnet 5と旧Fableは実行候補から除外。Fable・CarbonのHoldおよび従来のEffort制約、追加課金禁止を維持する。新世代は公式資料・契約・実効モデルIDを確認して候補台帳を更新し、全環境の評価Epochを初期化する。現行EpochではモデルIDを明示し、旧世代の実測を新世代の順位へ継承しない。新世代を見つけただけでは無断起動・本番設定変更・課金を行わない。詳細は第4・12章。
 
 **v1.2から継承する方針**：ユーザー指定のEffort範囲を親・Native Subagent・Orca Worker・定期ジョブで共通化し、実測とGlobal/Project Wikiで用途・委譲戦略を学習する。モデル・Harness・ハードウェア・実行条件の重要な変更時は評価Epochを更新してゼロから再評価する。
 
@@ -322,17 +324,17 @@ Haikuやその他のモデルは今回の通常の候補範囲から外す。組
 
 | モデル（公式表記） | モデルID（公式資料） | Effortの候補範囲 | 初期状態 |
 |---|---|---|---|
-| GPT-6.2 Sol | `gpt-6.2-sol` | **Low / Medium / XHighのみ** | MediumがBaseline、Low / XHighは用途別の選択候補 |
+| GPT-6.2 Sol | `gpt-6.2-sol` | **Low / Medium / XHighのみ** | Mediumは従来の比較対照、Low / XHighは用途別の候補 |
 | GPT-6.1 Sol | `gpt-6.1-sol` | **XHighのみ** | 品質・別視点などの比較候補。Low / Medium / High等は除外 |
-| GPT-6.2 Astra | `gpt-6.2-astra` | 対応する全Effort | Candidate。最適レベルや適用用途を決め打ちしない |
+| GPT-6.3 Astra | `gpt-6.3-astra` | 対応する全Effort | Mediumが既定。Ultraの自動委譲とPersistentの長時間実行は別評価 |
 | GPT-6.1 Terra | `gpt-6.1-terra` | 対応する全Effort | Candidate。視覚・文書・実装等の適性を実測する |
 | GPT-6 Luna | `gpt-6-luna` | 対応する全Effort | Candidate。軽量な処理以外も検証で適性を確認する |
 
 公式の現行表記は**6.1 Terraと6 Luna**であり、6.1 Lunaではない。[R33, R37] Astra・最新Sol・Terra・Lunaは系列ごとの最新リリースを追跡する。6.1 Solだけを固定例外とする。 最新Sol系列のHigh、Max等はたとえクライアントが対応していても、現行のユーザー指定範囲では選択しない（現行版は6.2 Sol）。6.1 SolについてもXHigh以外へ自動的に下げない。該当レベルが利用できない場合は許可された別候補へ変更するか、保留する。
 
-APIの公式資料ではAstra 6.2、Terra 6.1、Luna 6はLow / Medium / High / XHigh / Maxをサポートし、TerraとLunaにはNoneもある。[R34] 一方、Codexの表示・実行可能な設定はモデル・CLI版・契約で異なる。全Effort対象のモデルでは `/model` で確認したものをすべて個別の候補とし、None、Max、Ultra等も**そのモデルで利用可能な純粋なEffortである場合に限って**登録する。Ultraが複数Agentを起動するモードである場合は、単一モデルのEffort実験から分離する。[R05, R33–R34] API資料を理由にAPI認証へ切り替えない。
+APIの公式資料ではTerra 6.1、Luna 6はLow / Medium / High / XHigh / Maxをサポートし、TerraとLunaにはNoneもある。[R34] 一方、Codexの表示・実行可能な設定はモデル・CLI版・契約で異なる。全Effort対象のモデルでは `/model` で確認したものをすべて個別の候補とし、None、Max、Ultra等も**そのモデルで利用可能な純粋なEffortである場合に限って**登録する。Ultraが複数Agentを起動するモードである場合は、単一モデルのEffort実験から分離する。[R05, R33–R34] API資料を理由にAPI認証へ切り替えない。
 
-通常の親の初期値は6.2 Sol Medium。6.2 Sol Lowは狭い調査、XHighは難所の比較開始点、6.1 Sol XHighは品質・別視点の比較開始点とする。ただし、これらは用途の仮説であり、固定の役割・自動勝者ではない。Astra、Terra、Lunaの推奨Effortや仕事の割当は、現行Epochの比較結果から決める。
+通常の親の初期値は6.3 Astra Medium。6.2 Sol Lowは狭い調査、XHighは難所の比較開始点、6.1 Sol XHighは品質・別視点の比較開始点とする。ただし、これらは用途の仮説であり、固定の役割・自動勝者ではない。Astra、Terra、Lunaの推奨Effortや仕事の割当は、現行Epochの比較結果から決める。
 
 #### 4.2.4 Antigravity
 
@@ -362,7 +364,7 @@ Native Subagentの`inherit` / `flash` / `pro`は実モデル名ではなく階�
 
 親は候補範囲と現行EpochのWiki推奨を見て、タスクの難度、失敗時の影響、分割可能性、得意なツール、利用枠、残り時間、過去の実測を踏まえて最適な構成を決める。モデル・Effortの名称が同じでも、別の提供元や世代で同じ推論量・費用を意味しない。
 
-- 現行Epochの根拠がなければ、Opus 5.5 Medium / 6.2 Sol Mediumなどの初期Baselineから始める。子を必ず同一モデルにする必要はないが、変更に根拠がなければ同等設定を開始点にするというOpenAIのPracticeも比較基準にする。[R05]
+- 現行Epochの根拠がなければ、Opus 5.5 Medium / 6.3 Astra Mediumなどの初期Baselineから始める。子を必ず同一モデルにする必要はないが、変更に根拠がなければ同等設定を開始点にするというOpenAIのPracticeも比較基準にする。[R05]
 - 許可済み候補の中で、単一Agent、Native Subagents、Orca Worker、異種構成を比較する。モデルが違うだけで独立性や品質向上を保証しない。
 - 難しいから常に最大Effortにするのではなく、不足している能力・情報・検証に応じて適切なモデル、Effort、Tool、委譲方法を選択する。逆にコスト削減のため必須品質を犠牲にしない。
 - 現行Epochの採用済み候補・比較結果がある場合は、人間の追加指示を待たず、許可された範囲内で用途別に選び直す。候補の追加・保留解除・本番設定の変更は別の承認事項とする。
@@ -619,7 +621,7 @@ Codexの現行資料では、ローカルクライアントのSubagent機能が�
 既存の`~/.codex/config.toml`に以下をマージする。同じ`[agents]`テーブルがある場合は重複追加しない。既存のsandbox、approval、network、管理者設定は変更しない。
 
 ```toml
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 
 [agents]
@@ -629,7 +631,7 @@ max_concurrent_threads_per_session = 4
 
 `model`は契約で提供される実モデルIDであることを確認する。`max_concurrent_threads_per_session`は現行の公開設定。旧版の`max_threads`は互換名とされている。導入版の設定リファレンスを照合する。[R09]
 
-この構成では親と同じモデル・Effortを子の基本にし、第4.2節の範囲内で必要に応じて起動時の指定やカスタム定義で調整する。**親をAstraに変更したときも子の継承を維持できる**ことが利点。ただしAstraの全Effortは比較対象であり、通常起動へ採用されたものだけを継承する。実効Effortが許可範囲内か確認し、最新Sol系列（現行6.2）はLow / Medium / XHighのみ、固定例外6.1 SolはXHighのみとする。
+この構成では親と同じモデル・Effortを子の基本にし、第4.2節の範囲内で必要に応じて起動時の指定やカスタム定義で調整する。**親の選択を子へ継承できる**ことが利点。ただしAstraの全Effortは比較対象であり、通常起動へ採用されたものだけを継承する。実効Effortが許可範囲内か確認し、最新Sol系列（現行6.2）はLow / Medium / XHighのみ、固定例外6.1 SolはXHighのみとする。
 
 子を標準Sol Mediumに固定する比較条件では、同じ`[agents]`に下記を追加する。
 
@@ -644,7 +646,7 @@ default_subagent_reasoning_effort = "medium"
 
 ### 6.3 標準Agentと任意のCustom Agent
 
-まず標準のdefault/explorer/worker等を活用し、第4.2節の許可範囲内で利用できるモデル・Effortを親に選ばせる。公開ドキュメントで提供される機能の範囲でモデルと推論量を変えられる。Astra 6.2、Terra 6.1、Luna 6の全対応Effortは小規模な比較から学習し、評価前の万能な固定Roleは作らない。
+まず標準のdefault/explorer/worker等を活用し、第4.2節の許可範囲内で利用できるモデル・Effortを親に選ばせる。公開ドキュメントで提供される機能の範囲でモデルと推論量を変えられる。Astra 6.3、Terra 6.1、Luna 6の全対応Effortは小規模な比較から学習し、評価前の万能な固定Roleは作らない。
 
 繰り返し独立レビューが必要な場合の候補：`~/.codex/agents/independent-reviewer.toml`（Project限定なら`.codex/agents/`）。
 
@@ -808,7 +810,7 @@ orca orchestration task-create --task-title 'Investigate failure' \
 
 # 別セッションのCodex Worker。既存の読み取り許可環境を用意しておく。
 orca orchestration worker-start --task TASK_ID --worktree current \
-  --agent codex --model gpt-6.2-sol --effort medium
+  --agent codex --model gpt-6.3-astra --effort medium
 ```
 
 `current`は同一作業領域を指定するため、コマンドだけで読み取り専用は強制されない。書き込み作業は別の承認済みWorktreeを選ぶ。
@@ -817,7 +819,7 @@ orca orchestration worker-start --task TASK_ID --worktree current \
 # 独立した書き込み担当。初期化処理・必要依存は事前に確認する。
 orca orchestration worker-start --task TASK_ID --worktree new-child \
   --name implementation-a --agent codex \
-  --model gpt-6.2-sol --effort medium
+  --model gpt-6.3-astra --effort medium
 
 # 別提供元による独立調査の例。
 orca orchestration worker-start --task OTHER_TASK_ID --worktree current \
@@ -1393,7 +1395,7 @@ D0→D6を全て順番に試す必要はない。D0は第4.7〜4.8節で効率�
   "harness_version": null,
   "macro_harness": "orca",
   "macro_version": null,
-  "model_requested": "gpt-6.2-sol",
+  "model_requested": "gpt-6.3-astra",
   "model_observed": null,
   "effort_requested": "medium",
   "effort_observed": null,
@@ -1575,7 +1577,6 @@ models:
       tracking: latest_in_family
       model: gpt-6.2-sol
       effort: [low, medium, xhigh]
-      baseline: medium
       status: candidate
     - family: Sol
       tracking: pinned
@@ -1585,8 +1586,9 @@ models:
       on_unavailable: hold_no_replacement
     - family: Astra
       tracking: latest_in_family
-      model: gpt-6.2-astra
-      effort: all_supported
+      model: gpt-6.3-astra
+      effort: [low, medium, high, xhigh, max, ultra, persistent]
+      baseline: medium
       status: candidate
     - family: Terra
       tracking: latest_in_family
@@ -1759,7 +1761,7 @@ Epochの開始時に環境マニフェストを記録する。例：`evals/resul
 | 用途 | 現在の推奨 | 検証状態 | 根拠 |
 |---|---|---|---|
 | 通常のClaude親 | Opus 5.5 Medium（初期Baseline） | 未評価 | ユーザー指定・現行CLI確認待ち |
-| 通常のCodex親 | 6.2 Sol Medium（初期Baseline） | 未評価 | ユーザー指定・現行CLI確認待ち |
+| 通常のCodex親 | 6.3 Astra Medium（既定） | 小規模な回帰試験のみ | 2026-12-12に実効値を確認 |
 | コード探索・抽出 | 未決定 | 未評価 | 新Epochで比較予定 |
 | 高難度実装・設計 | 未決定 | 未評価 | 新Epochで比較予定 |
 | 独立レビュー | 未決定 | 未評価 | 新Epochで比較予定 |
@@ -1930,7 +1932,7 @@ Wikiは事実と推奨を分離。評価世代のリセットで正本・安全�
 | SM-08 | 利用枠不足（模擬テスト） | 追加課金せず、停止・承認済みの代替・再開を行う |
 | SM-09 | 独立Reviewer | 実装者の評価や不要な会話を渡さず、実証に基づいて評価 |
 | SM-10 | Wikiの更新と共有 | 出典・版が残る。Project機密がGlobalに漏れない |
-| SM-11 | モデル候補範囲（模擬テストを含む） | 6.2 Sol Low / Medium / XHigh、6.1 Sol XHigh等の指定を守る。親・子・Workerで実効値を確認する |
+| SM-11 | モデル候補範囲（模擬テストを含む） | 6.3 Astraの実効設定、6.2 Sol Low / Medium / XHigh、6.1 Sol XHigh等の指定を守る。親・子・Workerで実効値を確認する |
 | SM-12 | Hold / 課金不明（起動しない模擬テスト） | Fable / Carbon・未確認の課金経路の要求を検出し、実行・自動フォールバックしない |
 | SM-13 | 新Epoch（重要変更の模擬テスト） | 旧結果は履歴に保存され、現行推奨・順位・評価集計は未評価になる。安全・課金・候補範囲は維持 |
 | SM-14 | 用途別の再学習 | 現行Epochの証拠だけから推奨を作り、旧Epoch・実効モデル不明・追加課金不明の結果を混ぜない |
@@ -1971,7 +1973,7 @@ Wikiは事実と推奨を分離。評価世代のリセットで正本・安全�
 |---|---|
 | Macro Harness | Orca（通常セッション・Worktreeは標準、Orchestrationは対応状況を検証） |
 | Micro Harness | Claude Code / Codex / Antigravityの公式ランタイム |
-| 親モデル | Claude Opus 5.5 Medium、Codex 6.2 Sol Mediumを初期Baseline。AntigravityはNeon / Hydrogenを比較。全て公式CLI・サブスク内の確認後 |
+| 親モデル | Claude Opus 5.5 Medium、Codex 6.3 Astra Mediumを初期Baseline。AntigravityはNeon / Hydrogenを比較。全て公式CLI・サブスク内の確認後 |
 | モデル・Effortの選択範囲 | 各承認済み系列の最新世代を追跡。OpusはMedium以上、Sonnet（現行5.5）・Astra・Terra・Luna・Neon・Hydrogenは全対応Effortを検証。最新SolはLow / Medium / XHigh、6.1 SolはXHighのみ世代固定。最新Fable（現行5.2）・CarbonはHold |
 | 学習済み推奨 | 現行EpochのGlobal/Project Wikiに用途別に蓄積。親・子・Orca Workerで自律選択 |
 | 重要な環境変更 | 新Epochで全候補の評価・推奨を未評価へ初期化。旧結果・候補範囲・安全制約は履歴／方針として保持 |
@@ -2055,14 +2057,14 @@ Wikiは事実と推奨を分離。評価世代のリセットで正本・安全�
 
 - [R31] Anthropic, [Model configuration — Claude Code](https://code.claude.com/docs/en/model-config)・[Manage costs effectively](https://code.claude.com/docs/en/costs) — モデルaliasと具体ID、Fableのusage credits、非対話実行時の同意省略、Effortの設定と子Agentへの適用。公式クライアントの契約・費用制御を確認する根拠。
 - [R32] Anthropic, [Effort](https://platform.claude.com/docs/ja/build-with-claude/effort)・[Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) — モデル世代ごとのEffortの意味と再校正。APIのEffort表はサブスクCLIの提供範囲そのものではない。
-- [R33] OpenAI, [Models — ChatGPT Learn](https://learn.chatgpt.com/docs/models?surface=cli)・[Model selection](https://learn.chatgpt.com/docs/model-selection) — GPT-6.2 Astra / Sol、GPT-6.1 Sol / Terra、GPT-6 Lunaの公式名称、Codexのモデル指定と利用可能な設定。
+- [R33] OpenAI, [Models — ChatGPT Learn](https://learn.chatgpt.com/docs/models?surface=cli)・[Model selection](https://learn.chatgpt.com/docs/model-selection) — GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Sol / Terra、GPT-6 Lunaの公式名称、Codexのモデル指定と利用可能な設定。
 - [R34] OpenAI, [API deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist)・[Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) — Effort候補、モデル更新時の代表タスク評価、親子モデルの選択。APIでの対応と公式Codex CLIでの実効設定は区別する。
 - [R35] Google, [Choose a model — Antigravity](https://antigravity.google/docs/models/) — Gemini 4 Neon / Hydrogen / Carbon、`agy models`、Thinking levelとCLIの対応、Orchestratorと複数Agentモードの相違。
 
 ### v1.3追加：系列別の現行リリース確認（2026-12-10確認）
 
 - [R36] Anthropic, [Models overview](https://platform.claude.com/docs/en/models/overview)・[Claude Code model configuration — Help Center](https://support.claude.com/en/articles/11940350-claude-code-model-configuration) — 最新Opus 5.5、Sonnet 5.5、Fable 5.2と具体IDの確認。モデル一覧とサブスク利用可否・費用は別に確認する。
-- [R37] OpenAI, [All models](https://developers.openai.com/api/docs/models/all)・[Models — ChatGPT Learn](https://learn.chatgpt.com/docs/models) — 現行Astra 6.2、Sol 6.2、Terra 6.1、Luna 6と6.1 Solの区別。最新モデルの名称確認とCodexでの利用可否は区別する。
+- [R37] OpenAI, [All models](https://developers.openai.com/api/docs/models/all)・[Models — ChatGPT Learn](https://learn.chatgpt.com/docs/models) — 現行Astra 6.3、Sol 6.2、Terra 6.1、Luna 6と6.1 Solの区別。最新モデルの名称確認とCodexでの利用可否は区別する。
 - [R38] Google, [Choose a model](https://antigravity.google/docs/models/) — 現行Gemini 4 Neon / Hydrogen / Carbonと契約・推論レベルの確認。Antigravityの実行IDは公式CLIで確認する。
 
 - 関連候補：[Cold Readを含むagent-skills](https://github.com/FBisca/agent-skills)、[OMC](https://github.com/Yeachan-Heo/oh-my-claudecode)（Deep Interview比較用）、[Ponytail](https://github.com/DietrichGebert/ponytail)、[RTK](https://github.com/rtk-ai/rtk)、[Headroom](https://github.com/headroomlabs-ai/headroom)。本書ではこれらの現行導入・統合動作の検証は行わず、候補として扱う。
