@@ -10,15 +10,24 @@
       "status": "proposed-default"
     },
     {
+      "id": "claude-sonnet-5-5",
+      "harness": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": null,
+      "purpose": "用途別の性能比較",
+      "status": "candidate",
+      "note": "実機の /model で対応するEffortを確認してから選ぶ。"
+    },
+    {
       "id": "claude-fable",
       "harness": "claude",
       "model": null,
-      "display": "Fable 5 family",
+      "display": "Claude Fable 5.2",
       "effort": null,
       "purpose": "高度な構想・設計比較",
-      "status": "candidate",
+      "status": "hold",
       "unattended": false,
-      "note": "May require extra usage credits; select exact included model/effort in native UI. No noninteractive calls before verification."
+      "note": "通常の契約枠だけで使えることを確認し、人間が解除を承認するまで起動しない。解除後も無人実行は別途確認する。"
     },
     {
       "id": "codex-6.3astra-low",
@@ -34,7 +43,7 @@
       "model": "gpt-6.3-astra",
       "effort": "medium",
       "purpose": "通常の実装・調査・レビュー",
-      "status": "proposed-default"
+      "status": "default"
     },
     {
       "id": "codex-6.3astra-high",
@@ -125,6 +134,24 @@
       "status": "candidate"
     },
     {
+      "id": "codex-6.1terra",
+      "harness": "codex",
+      "model": "gpt-6.1-terra",
+      "effort": null,
+      "purpose": "視覚・文書・実装の比較",
+      "status": "candidate",
+      "note": "実機の /model で対応するEffortを確認してから選ぶ。"
+    },
+    {
+      "id": "codex-6luna",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "effort": null,
+      "purpose": "軽量処理を含む用途別の比較",
+      "status": "candidate",
+      "note": "実機の /model で対応するEffortを確認してから選ぶ。"
+    },
+    {
       "id": "agy-hydrogen",
       "harness": "agy",
       "model": null,
@@ -140,9 +167,10 @@
       "model": null,
       "display": "Gemini 4 Carbon",
       "effort": null,
-      "purpose": "通常作業候補",
-      "status": "candidate",
-      "note": "Select exact available slug and supported effort from agy models / native selector."
+      "purpose": "保留解除後の比較",
+      "status": "hold",
+      "note": "人間が解除を承認するまで自動選択・実験の対象外。",
+      "unattended": false
     },
     {
       "id": "agy-neon",

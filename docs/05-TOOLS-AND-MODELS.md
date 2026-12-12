@@ -116,7 +116,7 @@ RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じ
 | 会話履歴と圧縮 | Codex標準。コンテキスト窓、[自動圧縮閾値](https://developers.openai.com/codex/config-reference/)、圧縮指示、個別ツール出力上限の独自指定なし。Project指示上限は32 KiB |
 | 入力量 | RTK 1.3.0のPreToolUseフックを登録。対象コマンドの出力整理を補助する。ログは原本を保持し、最初の失敗、終了値、該当箇所を優先する |
 | セッションをまたぐ知識 | ネイティブメモリの生成・参照はOFF。MarkdownのProject / Global Wikiを必要時に読む。キャッシュとWikiは別の仕組み |
-| 追加機能 | 有効Skillは0件、MCPはstagent 1件。外部の会話圧縮サービスや自動モデルルーターは追加していない |
+| 追加機能 | 有効Skillは0件、[SSH Termのstagent連携は2026-12-12に解除済み](../wiki/verification/2026-12-12-claude-codex-routes.md)。外部の会話圧縮サービスや自動モデルルーターは追加していない |
 
 同じ目的ならセッションを継続し、別件は分ける。圧縮前には目的、制約、証拠の位置、未解決点を残す。RTKの登録や[抜粋の予備試験](qualification/codex-baseline.md)だけから、実際のキャッシュ率やRTK単独の効果は判断できない。
 

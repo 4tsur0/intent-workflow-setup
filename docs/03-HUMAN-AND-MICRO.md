@@ -54,7 +54,7 @@ plannotator review --no-git-remote-check --json
 
 | 経路 | 使い方 | 向いている用途 |
 |---|---|---|
-| Orcaのworker（標準） | `orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.3-astra --effort medium --spec-file task.md`。起動後はターンを終え、`worker_done` で呼び戻される | 長い作業、並行作業、承認が必要な作業（承認はOrcaの画面で人間が行う） |
+| Orcaのworker（[実験機能](02-MACRO.md)、利用できる場合の既定） | `orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.3-astra --effort medium --spec-file task.md`。`worker_done` で自動再開するかは導入版で確認する | 長い作業、並行作業、承認が必要な作業（承認はOrcaの画面で人間が行う） |
 | codex-plugin-cc | `claude --settings '{"enabledPlugins":{"codex@openai-codex":true}}'` で起動し、`/codex:review`、`/codex:adversarial-review`、`/codex:rescue --model gpt-6.2-sol --effort low ...` | Claudeのセッションからの短いレビュー・調査・委譲 |
 | `codex exec` | `codex exec --ephemeral --skip-git-repo-check --sandbox read-only -m gpt-6.2-sol -c 'model_reasoning_effort="low"' -o out.txt '<prompt>'` | スクリプトからの単発の照会。承認が必要になると即座に拒否されて終わる。モデルとEffortは[選び方](../wiki/models/current.md)に従う（例は検証しやすい短い照会のSol Low） |
 | Codex → Claude | `claude -p --model <id> --effort <level> --tools '' --no-session-persistence --output-format json '<prompt>'` | ツールを使わない単発の照会 |
@@ -75,7 +75,7 @@ claude plugin disable codex@openai-codex   # 既定OFF
 
 | 経路 | 使う場面 | 2026-12-12の比較（同じ読むだけのレビュー、gpt-6.3-astra Medium） |
 |---|---|---|
-| Orcaのworker（既定） | 複数手順、書き込み、並行作業、長い作業 | 成功、約96秒。Claudeが受け取るのは `worker_done` の要約（約0.8KB）だけで、待ち時間に別の作業ができる。続きは同じworkerへ `send` |
+| Orcaのworker（利用できる場合の既定） | 複数手順、書き込み、並行作業、長い作業 | 成功、約96秒。Claudeが受け取るのは `worker_done` の要約（約0.8KB）だけで、待ち時間に別の作業ができる。続きは同じworkerへ `send` |
 | `codex exec` | 短い読むだけの照会 | 成功、79秒、Codex側で約4.2万トークン。`-o` の最終回答だけ（約2.1KB）を読む。Claudeのターンはその間待つ |
 | codex-plugin-cc | 対話中に `/codex:review` を使いたいとき（既定OFF） | 失敗。読むだけのサンドボックスでgitの一時キャッシュへの書き込みが拒否され、17秒で停止。`/codex:rescue` は転送役のClaudeサブエージェントの分だけClaudeの消費も増える |
 

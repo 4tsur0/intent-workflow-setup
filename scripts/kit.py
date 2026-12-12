@@ -75,7 +75,7 @@ def check(root=ROOT):
     for m in models:
         if m['harness'] not in ('claude', 'codex', 'agy'):
             raise ValueError('Unknown harness')
-        if m['status'] == 'proposed-default' and not (m['model'] and m['effort']):
+        if m['status'] in ('proposed-default', 'default') and not (m['model'] and m['effort']):
             raise ValueError('Default must be explicit')
     jobs = read_json(root/'config/jobs.json')['jobs']
     if len({j['id'] for j in jobs}) != len(jobs):

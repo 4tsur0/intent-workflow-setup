@@ -24,7 +24,7 @@ class CodexBaselineTest(unittest.TestCase):
     def test_codex_profile(self):
         fragment = tomllib.loads((ROOT/'config/native/codex.config.fragment.toml').read_text())
         profiles = [p for p in config('models.json')['profiles'] if p['harness'] == 'codex']
-        defaults = [(p['model'], p['effort']) for p in profiles if p['status'] == 'proposed-default']
+        defaults = [(p['model'], p['effort']) for p in profiles if p['status'] == 'default']
         self.assertEqual(defaults, [(fragment['model'], fragment['model_reasoning_effort'])])
         self.assertEqual(fragment['agents']['max_concurrent_threads_per_session'], 4)
         self.assertFalse(fragment['features']['memories'])

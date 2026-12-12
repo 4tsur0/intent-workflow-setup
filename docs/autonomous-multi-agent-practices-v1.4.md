@@ -817,7 +817,7 @@ orca orchestration worker-start --task TASK_ID --worktree current \
   --agent codex --model gpt-6.3-astra --effort medium
 ```
 
-`current`は同一作業領域を指定するため、コマンドだけで読み取り専用は強制されない。書き込み作業は別の承認済みWorktreeを選ぶ。
+`current`は同一作業領域を指定するため、コマンドだけで読み取り専用は強制されない。書き込み担当が1人なら`current`を使える。並行編集には別の承認済みWorktreeを使い、新規作成は[共通指示の「Branch hygiene」](../config/global/instructions.md)に従う。
 
 ```bash
 # 独立した書き込み担当。初期化処理・必要依存は事前に確認する。

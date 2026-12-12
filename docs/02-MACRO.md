@@ -48,7 +48,7 @@ orca orchestration worker-start --task TASK_ID --worktree current --agent codex 
 - 新しいworktreeは統合後の `main` から作る。Orcaでは `orca repo set-base-ref --repo <selector> --ref main` で既定にする（この環境repoは2026-12-12に設定済み）。
 - 統合を終えたら `mise run branch:audit`（読むだけ）で、統合済みのブランチと残っているworktreeを確認する。統合済みのブランチは `git branch -d`、worktreeは `orca worktree rm` で消す。未統合のものを強制削除しない。定期実行は登録せず、統合の区切りで実行する。
 
-Worker間で成果を受け渡すときは、worktreeごとのローカルコミットを使う。同じrepoのworktreeはGitのオブジェクトを共有しているので、あるworktreeでコミットした内容は、pushしなくても他のworktreeから `git log <branch>`、`git diff <base>...<branch>`、`git merge` / `git cherry-pick` で即座に参照できる。未コミットの変更は他のworktreeから見えない。そのため、専用のworktree/ブランチで作業するエージェントは、検証済みの区切りごとと、引き継ぎやターン終了の前に、自分が変えたファイルだけをローカルでコミットする（共通指示 `config/global/instructions.md` の「Worktree handoff」）。pushと既定ブランチへのコミットは人の承認後に行う。後続のエージェントは、`orca worktree ps` と対象ブランチの履歴を確認してから着手する。[Global Wikiの記録](../wiki/harness/claude-codex-collaboration.md)も参照。
+Worker間で成果を受け渡すときは、worktreeごとのローカルコミットを使う。同じrepoのworktreeはGitのオブジェクトを共有しているので、あるworktreeでコミットした内容は、pushしなくても他のworktreeから `git log <branch>`、`git diff <base>...<branch>`、`git merge` / `git cherry-pick` で即座に参照できる。未コミットの変更は他のworktreeから見えない。コミットと引き継ぎは[共通指示の「Worktree handoff」](../config/global/instructions.md)に従う。[Global Wikiの記録](../wiki/harness/claude-codex-collaboration.md)も参照。
 
 Worker間連絡はOrcaの提供するtask/dispatch/messageを使う。短い独立レビューだけなら公式Codex pluginの委譲でもよいが、同じJobを二重登録しない。実験時には `launch.effective` 等、取得可能な実行receiptとネイティブ表示を記録する。
 

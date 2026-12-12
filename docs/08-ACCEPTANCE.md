@@ -2,7 +2,7 @@
 
 状態は PASS / FAIL / UNVERIFIED。未検証の機能を「使える」として本番有効化しない。以下はインストール後の人間用チェックで、本キットから勝手に推論を実行しない。
 
-2026-12-12の[Codex単体の検証結果](qualification/codex-baseline.md)は別記。以下の表は新しい環境で使う未記入のひな形。
+2026-12-12のCodex単体の検証結果は[現行のAstra Medium](qualification/codex-astra.md)と[以前のSolの記録](qualification/codex-baseline.md)を参照。以下の表は新しい環境で使う未記入のひな形。
 
 ## A. 公式ランタイムの単体
 
@@ -16,7 +16,7 @@
 | model/effort選択と実効値 | UNVERIFIED | UNVERIFIED | UNVERIFIED |
 | 既存sandbox/承認設定 | UNVERIFIED | UNVERIFIED | UNVERIFIED |
 | Project規則・Skill参照 | UNVERIFIED | UNVERIFIED | UNVERIFIED |
-| Plannotator質問と応答 | UNVERIFIED | UNVERIFIED | UNVERIFIED |
+| Plannotatorのannotate / review | UNVERIFIED | UNVERIFIED | UNVERIFIED |
 | Global/Project Wiki区別 | UNVERIFIED | UNVERIFIED | UNVERIFIED |
 
 テスト入力は無害な使い捨てファイルの要約/簡単なローカル作業。公式の利用状況画面を直前・直後に確認。平行した別作業の消費が混ざらないようにする。枠表示が取得できないときは数値を推定してPASSにしない。追加費用を伴うFableやモデルは比較から除外。API利用状況・購入履歴を確認して課金経路を検証。
@@ -31,7 +31,7 @@
 - [ ] 人間待ち、質問返信、停止、失敗、完了の状態を正しく区別。
 - [ ] 切断・再起動後に同じ依頼を再送し、同じ処理や利用量の記録が二重にならないことを確認する。
 - [ ] 実行中に停止し、対象Workerと子プロセスが終了していることを確認する。停止要求の受付と実際の終了の証拠を残す。
-- [ ] Plannotatorの質問/返信が該当セッションに戻る。別セッションへの誤配送なし。
+- [ ] [Orcaでの質問](03-HUMAN-AND-MICRO.md)に対する返信が該当セッションに戻る。別セッションへの誤配送なし。
 - [ ] 定期ジョブを手動で1回だけ試し、native認証と課金、作業先、停止方法を確認。
 - [ ] Scheduleを無効化すると以後は起動しない。Macroを交換してもIntent/Wiki/成果物を維持できる。
 

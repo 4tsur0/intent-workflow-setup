@@ -2,18 +2,7 @@
 
 ## 初期設定
 
-`config/jobs.json` は実行予定（全件disabled）、`jobs/` は登録する本文。Macroの実際のschedulerへ必要なものだけ人間が登録する。非LLMの公開release検知はOSのscheduler/既存CIを使える。いずれか1つのschedulerに責任を持たせ、重複起動しない。タイムゾーンAsia/Tokyo、保守ジョブの同時実行は最初1件。固定時間は運用案で、ユーザーの実際の時間割に合わせる。
-
-| Job | 初期頻度案 | 処理 | LLM |
-|---|---|---|---|
-| Release Monitor | 毎日07:00 | 公開repoのrelease tag差分 | 不要 |
-| Research | 火/金08:00 | 新情報の調査、候補と出典 | agy候補 |
-| Global Ingest | 新資料がある場合 | 知識更新案 | Codex候補 |
-| Project Learn | タスク完了時 | 証拠のある教訓 | 担当/ Codex |
-| Wiki Lint | 土09:00 | 古さ・矛盾・リンク | Codex候補 |
-| Harness Audit | 毎月1日10:00 | 不要な制約・設定を分析 | Claude候補 |
-| Experiment | 承認された候補ごと | 同条件の対照実験 | 各公式CLI |
-| Improvement Proposal | 結果がある時 | 差分・採否案 | Codex候補 |
+[ジョブ台帳](../config/jobs.json)に実行条件、時刻とタイムゾーン、同時実行数、担当候補、本文の場所をまとめた。初期状態は全件無効。Macroの実際のschedulerへ必要なものだけ人間が登録する。非LLMの公開release検知はOSのscheduler/既存CIを使える。いずれか1つのschedulerに責任を持たせ、重複起動しない。固定時間は運用案で、ユーザーの実際の時間割に合わせる。
 
 ### 決定論的な情報収集
 

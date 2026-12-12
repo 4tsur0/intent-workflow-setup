@@ -29,7 +29,6 @@
     "https://antigravity.google/docs/faq/",
     "https://orca.dev/docs/",
     "https://paseo.sh/docs/",
-    "https://plannotator.ai/inbox/agents/",
     "https://mise.jdx.dev/"
   ],
   "note": "Public metadata only. No token, no HTML crawling, no install. Release-less repos: manually review Git history; latest release may not reflect recent commits."

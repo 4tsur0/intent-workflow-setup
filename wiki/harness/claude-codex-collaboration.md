@@ -26,16 +26,13 @@ applies_to: Claude Code 2.1.345 / Codex CLI 0.177.1 / openai/codex-plugin-cc v1.
 
 ## Claude Codeの最小起動
 
-claude.aiアカウント側のコネクタ、同期プラグイン、同期Skillは、ローカル設定を初期化しても読み込まれる。既定でOFFにする設定キーは `env.ENABLE_CLAUDEAI_MCP_SERVERS="false"`、`syncClaudeAiPlugins:false`、`syncClaudeAiSkills:false`、`enabledPlugins."<plugin>":false`、`autoMemoryEnabled:false`。必要なセッションだけで `claude --settings '<json>'` を付けて有効にする。観測では、Skillが22個から2個、起動時の入力トークンが約16.2kから約12.5kに減った。数値は環境ごとに違うので、`claude -p --output-format stream-json --verbose` のinitで測り直す。
+claude.aiアカウント側のコネクタ、同期プラグイン、同期Skillは、ローカル設定を初期化しても読み込まれる。既定でOFFにする項目は[Claude Codeの設定例](../../config/native/claude.settings.fragment.json)を参照。必要なセッションだけで `claude --settings '<json>'` を付けて有効にする。観測では、Skillが22個から2個、起動時の入力トークンが約16.2kから約12.5kに減った。数値は環境ごとに違うので、`claude -p --output-format stream-json --verbose` のinitで測り直す。
 
 ## worktreeでの受け渡し（運用方針）
 
 同じrepoのworktreeはGitのオブジェクトを共有している。あるworktreeでのローカルコミットは、pushしなくても他のworktreeから `git log <branch>`、`git diff <base>...<branch>`、`git merge` / `git cherry-pick` で即座に参照できる。未コミットの変更は他のworktreeから見えない。Claudeの結果を受けてCodexを動かす、という順番のある連携が止まる主な原因はここにある。
 
-- 専用のworktree/ブランチで作業するエージェントは、検証済みの区切りごとと、引き継ぎやターン終了の前にローカルでコミットする。
-- コミットは自分が変えたファイルだけ。秘密情報は入れない。pushはしない。他者の履歴は書き換えない。
-- 他のエージェントの成果の上に作業するときは、先に `orca worktree ps` と対象ブランチの `git log` / `git diff` を確認し、必要ならローカルでmergeまたはcherry-pickする。
-- 既定ブランチ（main）や共有checkoutでは、コミットの前に人に確認する。
+コミットと引き継ぎは[共通指示の「Worktree handoff」](../../config/global/instructions.md)に従う。
 
 ## 関連
 
