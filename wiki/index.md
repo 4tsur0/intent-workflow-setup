@@ -9,6 +9,7 @@
 - [環境設計の根拠](sources/unhobbling-agent-harnesses.md)
 - [候補台帳](../config/candidates.json)
 - [モデル・Effort・委譲の選択と根拠](models/current.md)
+- [Claude Code・Codexの連携、最小起動、worktreeでの受け渡し](harness/claude-codex-collaboration.md)
 - [モデル候補](../config/models.json)
 - [更新履歴](log.md)
 
