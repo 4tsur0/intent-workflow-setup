@@ -84,6 +84,32 @@ agy models
 
 グローバル設定には `config/global/instructions.md` と `config/native/` の必要な項目だけを手動マージ。認証・権限・フックの全設定を置換しない。実行環境ごとにGitの外に実パスを保持する。新規プロジェクト用スクリプトは既存ファイルを変更しない。既存の `.agent-env/.gitignore` がある場合は `local.json` と `runs/` が除外されていることをコミット前に確認。
 
+### 新しいプロジェクトへの最小配置
+
+配置だけならPython 3.9以上で動く [agent-project-init](../scripts/agent-project-init) を使う。初回だけ環境管理リポジトリのルートから次を実行すると、ほかのディレクトリでもコマンド名で呼び出せる。すでに登録してあれば不要。`~/.local/bin` はPATHに含める。
+
+```sh
+mkdir -p "$HOME/.local/bin"
+ln -s "$PWD/scripts/agent-project-init" "$HOME/.local/bin/agent-project-init"
+```
+
+新しいプロジェクトのルートで実行する。ディレクトリを引数に指定してもよい。
+
+```sh
+agent-project-init          # 作成予定を表示
+agent-project-init --apply  # 不足ファイルだけ作成し、続けて検査
+agent-project-init --check  # 書き込まずに検査
+```
+
+| 構成 | プロジェクトに置くもの |
+|---|---|
+| 標準 | 短い `AGENTS.md`、それを参照する `CLAUDE.md`、`wiki/` の索引・設計・意思決定・教訓・履歴 |
+| `--full` | 上記に加えて `AGENT-ENVIRONMENT.md`、`intents/`、`raw/`、`.agent-env/`。Git管理下のルートで使用 |
+
+標準構成ではGlobal Wikiの参照先をグローバル指示に任せ、端末固有のパスを配布しない。既存ファイルは保持するので、独自の指示にWikiへの導線があるか確認する。既存のWikiが別の場所にある場合は索引から相対リンクで参照する。標準構成から `agent-project-init --full --apply` で追加配置できる。拡張後も既存の指示・索引は保持される。`--full --check` はGlobal参照先とGit除外も検査する。従来の `scripts/kit.py init-project` は従来どおり拡張構成を配置する。
+
+スクリプトは環境管理リポジトリに置いたまま使う。移動やブランチ切り替えでリンク先が消えるとコマンドは使えなくなる。プロジェクト側のMarkdownはそのまま利用できる。ツールの新規インストール、コミット、外部送信、ジョブ登録は行わない。
+
 ## 5. Gitへの登録
 
 ZIPを展開したディレクトリで実行。初回に `.gitignore` と内容をレビューし、利用者の業務情報・認証情報が含まれていないことを確認。

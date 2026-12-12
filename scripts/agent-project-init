@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Install project instructions and a Markdown Wiki without overwriting files."""
+import argparse
+from pathlib import Path
+import sys
+import subprocess
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kit
+import check_wiki
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', nargs='?', type=Path, default=Path.cwd(),
+                        help='existing project directory (default: current directory)')
+    parser.add_argument('--full', action='store_true', help='also include intents, raw and local Global Wiki settings')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--apply', action='store_true', help='create missing files; default is preview only')
+    mode.add_argument('--check', action='store_true', help='check existing instructions and Wiki links')
+    args = parser.parse_args()
+    project = args.directory.expanduser()
+    if project.is_symlink():
+        parser.error('Refusing symlink project directory')
+    project = project.resolve(strict=True)
+    if args.full:
+        result = subprocess.run(['git', '-C', str(project), 'rev-parse', '--show-toplevel'],
+                                capture_output=True, text=True)
+        if result.returncode or Path(result.stdout.strip()).resolve() != project:
+            parser.error('--full requires the root of a Git working tree')
+        if args.apply:
+            # Never write a machine-specific path into a project with missing exclusions.
+            for folder, probes in (('.agent-env', ('local.json', 'runs/probe')),
+                                   ('raw', ('private/probe',))):
+                ignore = kit.safe_target(project, Path(folder) / '.gitignore')
+                if ignore.exists():
+                    for probe in probes:
+                        name = f'{folder}/{probe}'
+                        if subprocess.run(['git', '-C', str(project), 'check-ignore', '-q', '--', name]).returncode:
+                            parser.error(f'Existing Git exclusions do not protect {name}')
+    if not args.check:
+        kit.init_project(project, args.apply, minimal=not args.full)
+        if not args.apply:
+            return
+    for name in ('AGENTS.md', 'CLAUDE.md'):
+        path = kit.safe_target(project, Path(name))
+        if not path.is_file() or not path.stat().st_size:
+            parser.error(f'Missing or empty: {name}')
+    if args.full:
+        count = check_wiki.check([project])[-1]
+    else:
+        count = check_wiki.pages(project, ('index.md', 'architecture.md', 'decisions.md',
+                                           'lessons.md', 'log.md'))
+    print(f'OK: {project} — {count} local Wiki links', file=sys.stderr)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError) as exc:
+        sys.exit(f'STOP: {exc}')

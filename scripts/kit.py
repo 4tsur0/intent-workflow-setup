@@ -5,13 +5,11 @@ import os
 from pathlib import Path
 import shutil
 import sys
-import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
 
-from controlplane.harnesses import observe_versions
 
 REQUIRED = ('mise', 'git', 'python', 'skills', 'claude', 'codex', 'agy', 'plannotator')
 OPTIONAL = ('uv', 'orca', 'paseo', 'rtk', 'headroom')
@@ -28,6 +26,12 @@ AXES = {'human', 'macro', 'micro', 'knowledge', 'tools', 'model'}
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def observe_versions(tools):
+    # Keep project bootstrap independent of the control plane's Python version.
+    from controlplane.harnesses import observe_versions as inspect
+    return inspect(tools)
 
 
 def doctor():
@@ -49,6 +53,7 @@ def doctor():
 
 
 def check(root=ROOT):
+    import tomllib
     # Only inspect this kit's declared configuration, not private wiki/run content.
     for path in sorted((root/'config').glob('*.json')) + sorted((root/'config/native').glob('*.json')) + [root/'evals/run-record.template.json']:
         read_json(path)
@@ -98,7 +103,7 @@ def safe_target(project, rel):
     return path
 
 
-def init_project(project, apply=False, root=ROOT):
+def init_project(project, apply=False, root=ROOT, *, minimal=False):
     # Human chooses an existing project directory. Do not touch an aliased root.
     project = Path(project).expanduser().absolute()
     if not project.is_dir() or project.resolve() != project or project.is_symlink():
@@ -109,15 +114,23 @@ def init_project(project, apply=False, root=ROOT):
         raise ValueError('Choose a separate project, not the kit or its parent/child')
     source = root/'templates/project'
     entries = []
-    for p in sorted(source.rglob('*')):
-        if p.is_symlink():
-            raise ValueError('Unexpected template symlink')
-        if p.is_file():
-            entries.append((p.relative_to(source), p.read_bytes()))
-    entries.append((Path('.agent-env/local.json'), (json.dumps({
-        'global_wiki': str(root/'wiki'),
-        'environment_root': str(root),
-    }, ensure_ascii=False, indent=2)+'\n').encode('utf-8')))
+    if minimal:
+        # Explicit allowlist: future additions to the full kit stay opt-in.
+        for name in ('AGENTS.md', 'CLAUDE.md', 'wiki/index.md', 'wiki/architecture.md',
+                     'wiki/decisions.md', 'wiki/lessons.md', 'wiki/log.md'):
+            rel = Path(name)
+            base = root/'templates/minimal' if name in ('AGENTS.md', 'wiki/index.md') else source
+            entries.append((rel, safe_target(base, rel).read_bytes()))
+    else:
+        for p in sorted(source.rglob('*')):
+            if p.is_symlink():
+                raise ValueError('Unexpected template symlink')
+            if p.is_file():
+                entries.append((p.relative_to(source), p.read_bytes()))
+        entries.append((Path('.agent-env/local.json'), (json.dumps({
+            'global_wiki': str(root/'wiki'),
+            'environment_root': str(root),
+        }, ensure_ascii=False, indent=2)+'\n').encode('utf-8')))
     plan = []
     for rel, data in entries:
         target = safe_target(project, rel)
@@ -135,7 +148,8 @@ def init_project(project, apply=False, root=ROOT):
             action = 'created'
         rows.append({'file':str(rel), 'action':action})
     print(json.dumps({'project':str(project),'apply':apply,'files':rows,
-        'next':'Manually merge the pointer to AGENT-ENVIRONMENT.md into existing instructions; no other settings changed.'},ensure_ascii=False,indent=2))
+        'next':('Existing instructions are preserved. Check their wiki/index.md reference.'
+                if minimal else 'Check existing instructions for the AGENT-ENVIRONMENT.md reference.')},ensure_ascii=False,indent=2))
     return 0
 
 
