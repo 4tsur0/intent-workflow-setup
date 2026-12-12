@@ -2,6 +2,9 @@
 
 このディレクトリは全プロジェクトに共通する公開情報・一般化した実験知見の正本。Projectのコードや機密事項、認証、個人情報は転記しない。承認済みIntentは別管理。
 
+- [GlobalとProjectの使い分け・導入検査](../docs/04-WIKI.md)
+- [ページの記録様式](../templates/wiki-page.md)
+- [取り込み](../jobs/global-ingest.md)・[Projectでの学習](../jobs/project-learn.md)・[整合性確認](../jobs/wiki-lint.md)
 - [運用と信頼度](knowledge-policy.md)
 - [環境設計の根拠](sources/unhobbling-agent-harnesses.md)
 - [候補台帳](../config/candidates.json)
