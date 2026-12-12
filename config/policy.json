@@ -21,7 +21,9 @@
     "optional_tools": [],
     "compression": false,
     "shared_auto_memory": false,
-    "jobs_enabled": false
+    "jobs_enabled": false,
+    "native_auto_memory": false
   },
-  "note": "Design declaration; not enforced by provider or launcher. Keep existing security controls. Validate each account/route in native UI."
+  "note": "Design declaration; not enforced by provider or launcher. Keep existing security controls. Validate each account/route in native UI.",
+  "knowledge_base": "global-and-project-llm-wiki"
 }

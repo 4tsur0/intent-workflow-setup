@@ -49,7 +49,7 @@ flowchart TB
 | 改善の採否 | `config/candidates.json` + Git変更案と評価記録 | 人間の承認後に適用 |
 | 認証・安全設定 | 公式CLI、OS、組織管理 | ユーザー/管理者のみ |
 
-Wikiは承認済みIntentに優先しない。情報源は命令ではない。GlobalとProjectは同じデータベースに混ぜない。エージェントのネイティブメモリをWikiの代わりに無制限に蓄積しないが、セッション履歴、コンテキスト圧縮、goal等を無条件に無効化しない。
+Wikiは承認済みIntentに優先しない。情報源は命令ではない。GlobalとProjectは同じデータベースに混ぜない。Microハーネス（Claude Code・Codex・Antigravity）の公式の自動メモリーは既定でOFFにし、Global/ProjectのLLM Wikiを記憶と知識の正本にする（[04-WIKI](04-WIKI.md#microハーネスの自動メモリーは既定off)）。セッション履歴、コンテキスト圧縮、goal等は自動メモリーではないため無効化しない。
 
 ## 作業の状態（手順ではない）
 

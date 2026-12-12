@@ -63,7 +63,38 @@ skills install --frozen-lockfile
 
 ## MCP・Tools
 
-初期の追加MCPはPlannotator Inboxのみ。現行の安全管理下の必須MCPは維持。Context7/公式Docs/Playwright/Serena等はネイティブ機能で不足を確認してから試験。接続先、認証の扱い、送信データ、書込操作、依存、版、ライセンスをレビュー。stdio MCPはレビュー済みの固定パッケージを使用し、未確認の `npx ...@latest` を実行時に毎回起動しない。管理先はCLIの公式MCP設定。追加後に一覧・到達性・実ツール権限を確認。接続成功だけをツール実行成功にしない。
+初期の追加MCPはPlannotator Inboxのみ。現行の安全管理下の必須MCPは維持。claude.aiアカウント経由のコネクタ・同期プラグインは既定OFF（下記）。Context7/公式Docs/Playwright/Serena等はネイティブ機能で不足を確認してから試験。接続先、認証の扱い、送信データ、書込操作、依存、版、ライセンスをレビュー。stdio MCPはレビュー済みの固定パッケージを使用し、未確認の `npx ...@latest` を実行時に毎回起動しない。管理先はCLIの公式MCP設定。追加後に一覧・到達性・実ツール権限を確認。接続成功だけをツール実行成功にしない。
+
+### Claude Code: claude.aiから届くMCP・プラグインは既定でOFF
+
+Claude Codeのローカル設定を初期化しても、claude.aiアカウント側の **コネクタ**（Gmail、Google Drive、Google Calendar、Claude Docs等）と **同期プラグイン**（`engineering@synced`、`productivity@synced`、`slack-by-salesforce@synced`。Slack/Linear/Atlassian/Notion/PagerDuty/Datadog/monday/ClickUp等のMCPを同梱）は自動で読み込まれる。初期構成では両方を `~/.claude/settings.json` でOFFにし、必要なセッションだけで呼び出す。ローカルの必須MCP（例: Macro連携の `stagent`）は維持する。
+
+| 対象 | 既定 | 設定 |
+|---|---|---|
+| claude.aiコネクタ | OFF | `env.ENABLE_CLAUDEAI_MCP_SERVERS = "false"` |
+| 同期プラグイン | OFF | `enabledPlugins` に `"<name>@synced": false`（`claude plugin disable <name>@synced`） |
+
+適用手順（既存設定はバックアップしてから、`config/native/claude.settings.fragment.json` の該当キーだけをマージする）:
+
+```sh
+mkdir -p ~/.claude/backups && cp -p ~/.claude/settings.json ~/.claude/backups/settings.json.$(date +%Y%m%d-%H%M%S)
+claude plugin disable engineering@synced
+claude plugin disable productivity@synced
+claude plugin disable slack-by-salesforce@synced
+# env.ENABLE_CLAUDEAI_MCP_SERVERS="false" と model を手動またはjqでマージ
+claude mcp list   # claude.ai / plugin: の行が消えたことを確認
+```
+
+必要なときだけ使う（そのセッション限りで、既定はOFFのまま）:
+
+```sh
+# コネクタだけ
+claude --settings '{"env":{"ENABLE_CLAUDEAI_MCP_SERVERS":"true"}}'
+# engineeringプラグインだけ（productivity も同様）
+claude --settings '{"enabledPlugins":{"engineering@synced":true}}'
+```
+
+継続的に必要になった場合は `claude plugin enable <name>@synced` で戻し、`config/candidates.json` の該当候補を評価記録とともに `adopted` へ更新する。engineering/productivityは、Skillや同梱MCPが実タスクで役立つと確認できるまでは候補扱い（productivityのTASKS.md/memoryはWikiと重複しうる）。claude.ai側で切断・アンインストールすると全クライアントに影響するため、Claude Code側の既定OFFを優先する。
 
 RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じコマンドの生出力と比較。エラーやテスト証拠を保存する。失敗を見落とさない。Headroomは既に稼働していても、設定の強制変更・OAuthの移譲をしない。Baselineは認められた非圧縮の経路を使い、企業必須のプロキシを解除しない。別試験用proxyの利用は公式規約と管理者承認がある場合のみ。Headroomの永続ルーティング、共有メモリ、モデルrouterを通常構成に導入しない。Google Antigravityは公式runtimeのみ。独立評価を加工済みコンテキストで行わない。
 

@@ -223,6 +223,50 @@
       "status": "candidate",
       "revision": null,
       "enabled": false
+    },
+    {
+      "id": "claude-ai-connectors",
+      "axis": "tools",
+      "source": "claude.ai Settings > Connectors (Gmail, Google Drive, Google Calendar, Claude Docs)",
+      "skill": null,
+      "measure": "必要時の取得精度・外部送信・権限",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "engineering-plugin",
+      "axis": "tools",
+      "source": "claude.ai synced plugin engineering@synced",
+      "skill": null,
+      "measure": "Skill有用性・未認証MCP・トークン量",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "productivity-plugin",
+      "axis": "tools",
+      "source": "claude.ai synced plugin productivity@synced",
+      "skill": null,
+      "measure": "TASKS/memoryとWikiの重複・トークン量",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "slack-by-salesforce-plugin",
+      "axis": "tools",
+      "source": "claude.ai synced plugin slack-by-salesforce@synced",
+      "skill": null,
+      "measure": "Slack検索の必要性・外部送信",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
     }
   ]
 }

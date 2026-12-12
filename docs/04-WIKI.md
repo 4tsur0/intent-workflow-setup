@@ -7,6 +7,30 @@
 - Globalの実パスを人間がグローバル指示に記載。新規Projectは `scripts/kit.py init-project` が `.agent-env/local.json` にローカル参照先を記録する。clone移動時は人間がパスを修正。読み取り権限がなければ無断で昇格しない。
 - Markdownが正本。graph/index/vectorは再生成可能なキャッシュ。グローバルの全文注入や共有した自動メモリを初期設定で追加しない。
 
+## Microハーネスの自動メモリーは既定OFF
+
+各Microハーネスの公式の自動メモリー（作業中に自動で記憶を作り、次回に読み込む機能）は既定でOFFにする。記憶と知識の正本はGlobal/ProjectのLLM Wikiの1か所だけにする。理由: 自動メモリーは出典・日付・適用版・承認範囲を持たず、ハーネスごとに別の場所へ散らばり、Wikiや承認済みIntentと食い違っても気付けないため。
+
+| ハーネス | OFFにする設定 | 確認 |
+|---|---|---|
+| Claude Code | `~/.claude/settings.json` に `"autoMemoryEnabled": false` | `/memory` で自動メモリーがオフ、`~/.claude/projects/*/memory/` が増えないこと |
+| Codex | `~/.codex/config.toml` に `[features] memories = false` と `[memories] generate_memories = false`、`use_memories = false` | 新しいスレッドで記憶が生成・読込されないこと（`~/.codex/memories*` が増えない） |
+| Antigravity CLI | 公式 `/config` や設定画面にメモリー機能があればOFF。設定キーは公式資料で確認し、推測で書かない | 導入時に確認して、結果をこの表へ反映 |
+
+雛形は `config/native/` にある。人間が指示・ルールとして書く `CLAUDE.md` / `AGENTS.md` は自動メモリーではないので維持する。セッション履歴・コンテキスト圧縮・goalも対象外。
+
+覚えておくべきことは、次のようにWikiへ書く:
+
+- Projectの事実・判断・教訓 → そのProjectの `wiki/`（`lessons.md`、`decisions.md`、`architecture.md`）。`log.md` に追記する。
+- 複数Projectで使える一般化した知見 → Global `wiki/`。機密を除き、承認を得てから昇格する。
+- 利用者の好みや指示で、全Projectに効かせたいもの → 人間がレビューしてグローバル指示（`config/global/instructions.md` → 各ハーネスのglobal指示）へマージする。
+
+### 既存の自動メモリーの移行
+
+1. 各ハーネスの保存先（Claude Code: `~/.claude/projects/<path>/memory/*.md`、Codex: `~/.codex/memories/` と `memories_1.sqlite`）を読み、Projectごとに分ける。
+2. 対応するProjectの `wiki/` へ、日付・出典（「自動メモリーから移行」）・信頼度を付けて書き直す。現行方針と食い違う古い指示は「履歴・現在は適用しない」として残し、勝手に復活させない。
+3. 元ファイルは削除せず、`~/.claude/backups/` などGit外の保護された場所へ移す。Projectが存在しない記憶は人間に判断を求める。Globalへは承認なしに移さない。
+
 ### 情報の粒度
 
 | 種類 | Project | Global |
@@ -70,7 +94,7 @@ skills add praneybehl/llm-wiki-plugin@REVIEWED_COMMIT --skill llm-wiki --agent c
 | Skill改善 | `/wiki:evolve <goal/action>` |
 | 版更新 | `/wiki:upgrade` |
 
-Evolveは候補の実験・適用/rollback機能を含むが、独自のrunnerがAPI課金する場合がある。まず `learn` と提案/評価の読み取り部分のみ。モデルrunnerと課金を確認できない自動evolveは実行しない。変更適用は別ブランチで人間承認後に行う。ネイティブMemoryの無効化は候補であり、自動変更しない。
+Evolveは候補の実験・適用/rollback機能を含むが、独自のrunnerがAPI課金する場合がある。まず `learn` と提案/評価の読み取り部分のみ。モデルrunnerと課金を確認できない自動evolveは実行しない。変更適用は別ブランチで人間承認後に行う。ネイティブの自動メモリーは上記の方針で既定OFF。プラグインに自動メモリーを再び有効にさせない。
 
 ## 第二候補・復元
 
