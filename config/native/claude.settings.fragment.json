@@ -7,6 +7,10 @@
   "enabledPlugins": {
     "engineering@synced": false,
     "productivity@synced": false,
-    "slack-by-salesforce@synced": false
-  }
+    "slack-by-salesforce@synced": false,
+    "codex@openai-codex": false,
+    "cc-plugin-plugin-authoring@builtin": false
+  },
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false
 }

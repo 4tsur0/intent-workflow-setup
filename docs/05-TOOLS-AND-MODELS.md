@@ -56,45 +56,54 @@ skills install --frozen-lockfile
 | Wayfinder | mattpocock/skills | 長期の不明点管理。issue作成や外部書込は承認 |
 | Deep Interview | Yeachan-Heo/oh-my-claudecode | OMC専用の状態/Hooks依存があれば単体では同等ではない。必要時だけ公式pluginを別環境で試す |
 | Cold Read | FBisca/agent-skills | fresh reader。元の対話・他判定を渡さない |
-| 敵対的レビュー | openai/codex-plugin-cc | 公式pluginのreview機能を候補に。実装の修正権限は別 |
+| 敵対的レビュー | openai/codex-plugin-cc | 導入済み・既定OFF（commit `db52e28` を固定）。必要なセッションで有効にする。実装の修正権限は別 |
 | Ponytail | DietrichGebert/ponytail | まず単体Skill、全セッションへのhookを避ける。要件や安全性を削減しない |
 | RTK | rtk-ai/rtk | 公式CLIの単発呼出から比較。グローバルhookを最初から導入しない |
 | Headroom | headroomlabs-ai/headroom | 公式に許容される経路・課金・情報保持確認まではOFF |
 
 ## MCP・Tools
 
-初期の追加MCPはPlannotator Inboxのみ。現行の安全管理下の必須MCPは維持。claude.aiアカウント経由のコネクタ・同期プラグインは既定OFF（下記）。Context7/公式Docs/Playwright/Serena等はネイティブ機能で不足を確認してから試験。接続先、認証の扱い、送信データ、書込操作、依存、版、ライセンスをレビュー。stdio MCPはレビュー済みの固定パッケージを使用し、未確認の `npx ...@latest` を実行時に毎回起動しない。管理先はCLIの公式MCP設定。追加後に一覧・到達性・実ツール権限を確認。接続成功だけをツール実行成功にしない。
+初期の追加MCPはPlannotator Inboxのみ。現行の安全管理下の必須MCPは維持。claude.aiアカウント経由のコネクタ・同期プラグイン・同期Skillは既定OFF（下記）。Context7/公式Docs/Playwright/Serena等はネイティブ機能で不足を確認してから試験。接続先、認証の扱い、送信データ、書込操作、依存、版、ライセンスをレビュー。stdio MCPはレビュー済みの固定パッケージを使用し、未確認の `npx ...@latest` を実行時に毎回起動しない。管理先はCLIの公式MCP設定。追加後に一覧・到達性・実ツール権限を確認。接続成功だけをツール実行成功にしない。
 
-### Claude Code: claude.aiから届くMCP・プラグインは既定でOFF
+### Claude Code: 最小構成で起動し、必要なときだけ追加する
 
-Claude Codeのローカル設定を初期化しても、claude.aiアカウント側の **コネクタ**（Gmail、Google Drive、Google Calendar、Claude Docs等）と **同期プラグイン**（`engineering@synced`、`productivity@synced`、`slack-by-salesforce@synced`。Slack/Linear/Atlassian/Notion/PagerDuty/Datadog/monday/ClickUp等のMCPを同梱）は自動で読み込まれる。初期構成では両方を `~/.claude/settings.json` でOFFにし、必要なセッションだけで呼び出す。ローカルの必須MCP（例: Macro連携の `stagent`）は維持する。
+新しいセッションには、作業に必須のものだけを読み込む。追加の機能は、必要なセッションでだけ呼び出す。ローカル設定を初期化しても、claude.aiアカウント側の **コネクタ**（Gmail、Google Drive、Google Calendar、Claude Docs等）、**同期プラグイン**（`engineering@synced`、`productivity@synced`、`slack-by-salesforce@synced`。Slack/Linear/Atlassian/Notion等のMCPを同梱）、**同期Skill**（`anthropic-skills:*`、docx/pptx/xlsx/pdf/deep-research等）は自動で読み込まれるため、`~/.claude/settings.json` で明示的にOFFにする。
 
-| 対象 | 既定 | 設定 |
+| 対象 | 既定 | 設定キー |
 |---|---|---|
 | claude.aiコネクタ | OFF | `env.ENABLE_CLAUDEAI_MCP_SERVERS = "false"` |
-| 同期プラグイン | OFF | `enabledPlugins` に `"<name>@synced": false`（`claude plugin disable <name>@synced`） |
+| claude.aiの同期プラグイン | OFF | `syncClaudeAiPlugins: false` と `enabledPlugins` の `"<name>@synced": false` |
+| claude.aiの同期Skill（`anthropic-skills:*`） | OFF | `syncClaudeAiSkills: false` |
+| 公式codex-plugin-cc（`codex@openai-codex`） | 導入済み・OFF | `enabledPlugins."codex@openai-codex": false` |
+| 組み込みplugin-authoring | OFF | `enabledPlugins."cc-plugin-plugin-authoring@builtin": false` |
+| 自動メモリー | OFF | `autoMemoryEnabled: false`（[04-WIKI](04-WIKI.md)） |
+| 残すもの | ON | 組み込みの `cc-plugin-agents-md`（AGENTS.mdの読み込み）、`cc-plugin-privacy`、`cc-plugin-verbs`、Orcaが起動時に渡す `orca-agent-view`、承認済みのhook（rtk、Orca、herdr） |
 
-適用手順（既存設定はバックアップしてから、`config/native/claude.settings.fragment.json` の該当キーだけをマージする）:
+2026-12-12にClaude Code 2.1.345で測った結果（`claude -p --output-format stream-json --verbose` のinit）: Skillは22個から2個（`design`、`doctor`）、プラグインは6個から4個、MCPは0個になった。起動時の入力トークンは約16.2kから約12.5kに減った。
+
+適用手順（既存設定をバックアップしてから、`config/native/claude.settings.fragment.json` の該当キーだけをマージする。hooksと既存の `env` は残す）:
 
 ```sh
 mkdir -p ~/.claude/backups && cp -p ~/.claude/settings.json ~/.claude/backups/settings.json.$(date +%Y%m%d-%H%M%S)
 claude plugin disable engineering@synced
 claude plugin disable productivity@synced
 claude plugin disable slack-by-salesforce@synced
-# env.ENABLE_CLAUDEAI_MCP_SERVERS="false" と model を手動またはjqでマージ
-claude mcp list   # claude.ai / plugin: の行が消えたことを確認
+# syncClaudeAiSkills / syncClaudeAiPlugins / env.ENABLE_CLAUDEAI_MCP_SERVERS / autoMemoryEnabled / model をjqでマージ
+claude mcp list                       # claude.ai / plugin: の行が無いこと
+claude plugin list                    # 既定ONは上表の「残すもの」だけ
+claude -p --output-format stream-json --verbose 'OK' | jq -c 'select(.subtype=="init")|{plugins:[.plugins[].name],skills,mcp:.mcp_servers}'
 ```
 
-必要なときだけ使う（そのセッション限りで、既定はOFFのまま）:
+必要なときだけ使う（そのセッション限り。既定はOFFのまま）:
 
 ```sh
-# コネクタだけ
-claude --settings '{"env":{"ENABLE_CLAUDEAI_MCP_SERVERS":"true"}}'
-# engineeringプラグインだけ（productivity も同様）
-claude --settings '{"enabledPlugins":{"engineering@synced":true}}'
+claude --settings '{"enabledPlugins":{"codex@openai-codex":true}}'        # Codexでのレビュー・委譲
+claude --settings '{"env":{"ENABLE_CLAUDEAI_MCP_SERVERS":"true"}}'        # コネクタ
+claude --settings '{"syncClaudeAiSkills":true}'                           # 同期Skill（docx等）
+claude --settings '{"enabledPlugins":{"engineering@synced":true}}'        # engineering（productivityも同様）
 ```
 
-継続的に必要になった場合は `claude plugin enable <name>@synced` で戻し、`config/candidates.json` の該当候補を評価記録とともに `adopted` へ更新する。engineering/productivityは、Skillや同梱MCPが実タスクで役立つと確認できるまでは候補扱い（productivityのTASKS.md/memoryはWikiと重複しうる）。claude.ai側で切断・アンインストールすると全クライアントに影響するため、Claude Code側の既定OFFを優先する。
+継続的に必要になったら `claude plugin enable <plugin>` で戻し、`config/candidates.json` の該当候補を評価記録とともに `adopted` へ更新する。claude.ai側で切断・アンインストールすると全クライアントに影響するので、Claude Code側の既定OFFを優先する。追加のMCPやプラグインは、ソースのレビューとcommitの固定、効果の測定をしてから候補に載せる。
 
 RTKの候補試験は公式 `rtk --version`、`rtk gain`、承認済みの同じコマンドの生出力と比較。エラーやテスト証拠を保存する。失敗を見落とさない。Headroomは既に稼働していても、設定の強制変更・OAuthの移譲をしない。Baselineは認められた非圧縮の経路を使い、企業必須のプロキシを解除しない。別試験用proxyの利用は公式規約と管理者承認がある場合のみ。Headroomの永続ルーティング、共有メモリ、モデルrouterを通常構成に導入しない。Google Antigravityは公式runtimeのみ。独立評価を加工済みコンテキストで行わない。
 

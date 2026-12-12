@@ -82,7 +82,7 @@ agy models
 - Orca/Paseo比較と導入: [02-MACRO](02-MACRO.md)
 - Global/Project Wikiの初期化: [04-WIKI](04-WIKI.md)
 
-グローバル設定には `config/global/instructions.md` と `config/native/` の必要な項目だけを手動マージ。認証・権限・フックの全設定を置換しない。Claude Codeでは、claude.aiのコネクタと同期プラグインを既定でOFFにし、必要なセッションだけで有効にする（[05-TOOLS-AND-MODELS](05-TOOLS-AND-MODELS.md#claude-code-claudeaiから届くmcpプラグインは既定でoff)）。実行環境ごとにGitの外に実パスを保持する。新規プロジェクト用スクリプトは既存ファイルを変更しない。既存の `.agent-env/.gitignore` がある場合は `local.json` と `runs/` が除外されていることをコミット前に確認。
+グローバル設定には `config/global/instructions.md` と `config/native/` の必要な項目だけを手動マージ。認証・権限・フックの全設定を置換しない。Claude Codeは最小構成で起動し、claude.aiのコネクタ・同期プラグイン・同期Skill・任意のプラグインは必要なセッションだけで有効にする（[05-TOOLS-AND-MODELS](05-TOOLS-AND-MODELS.md#claude-code-最小構成で起動し必要なときだけ追加する)）。承認を外部アプリへ転送するフック（SSH Termのstagent等）は入れない。入れ子の非対話実行が止まる原因になる（[03](03-HUMAN-AND-MICRO.md#入れ子の非対話実行と承認)）。実行環境ごとにGitの外に実パスを保持する。新規プロジェクト用スクリプトは既存ファイルを変更しない。既存の `.agent-env/.gitignore` がある場合は `local.json` と `runs/` が除外されていることをコミット前に確認。
 
 ## 5. Gitへの登録
 

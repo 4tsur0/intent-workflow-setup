@@ -77,9 +77,10 @@
       "skill": null,
       "measure": "真の欠陥検出・誤検出・修正費用",
       "requires": [],
-      "status": "candidate",
-      "revision": null,
-      "enabled": false
+      "status": "conditional",
+      "revision": "db52e28f4d9ded852ab3942cea316258ae4ef346",
+      "enabled": false,
+      "note": "installed as codex@openai-codex v1.0.6, default off; enable per session"
     },
     {
       "id": "ponytail",
@@ -263,6 +264,17 @@
       "source": "claude.ai synced plugin slack-by-salesforce@synced",
       "skill": null,
       "measure": "Slack検索の必要性・外部送信",
+      "requires": [],
+      "status": "candidate",
+      "revision": null,
+      "enabled": false
+    },
+    {
+      "id": "claude-ai-synced-skills",
+      "axis": "tools",
+      "source": "claude.ai synced skills (anthropic-skills:*)",
+      "skill": null,
+      "measure": "必要時の有用性・トークン量",
       "requires": [],
       "status": "candidate",
       "revision": null,
